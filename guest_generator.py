@@ -566,7 +566,7 @@ SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
 
 def normalize_name_prefix(prefix: Optional[str]) -> str:
-    cleaned = str(prefix or "").replace(" ", "").strip()[:6]
+    cleaned = str(prefix or "").replace(" ", "").strip()[:8]
     return cleaned if cleaned else "ᴀʙɪʀ"
 
 
