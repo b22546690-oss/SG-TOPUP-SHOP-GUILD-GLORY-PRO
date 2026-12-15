@@ -150,12 +150,19 @@ img[src*="logo.png"], img[src*="guild-emblem"]{
 .tb-ic{--em-size:42px}.lg-ic{--em-size:48px}.gc-avatar{--em-size:56px}
 .ch-avatar{--em-size:54px}.gi-av{--em-size:46px}
 @media(max-width:480px){.tb-logo{--em-size:34px}.logo-box{--em-size:48px}.gc-avatar{--em-size:48px}}
+
+/* SG TOPUP support links */
+.sg-support{position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 10px;border:1px solid rgba(226,192,109,.28);border-radius:15px;background:rgba(12,14,12,.94);backdrop-filter:blur(16px);box-shadow:0 10px 35px rgba(0,0,0,.45)}
+.sg-support a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.14);background:#171a16;white-space:nowrap}
+.sg-support a.sg-wa{background:#128c54;border-color:#21a568}.sg-support a.sg-tg{background:#1677a8;border-color:#2395ca}.sg-support a.sg-old{background:#26251f}
+.sg-support .sg-number{font:700 10px JetBrains Mono,monospace;color:#d8cfbc;white-space:nowrap}
+@media(max-width:390px){.sg-support{gap:5px;padding:7px}.sg-support a{font-size:10px;padding:7px 9px}.sg-support .sg-number{display:none}}
 </style>
 </head>
 <body>
 <div class="card">
     <div class="logo-row">
-        <div class="logo-box"><img src="/assets/logo.png" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
+        <div class="logo-box"><img src="https://iili.io/ouSkfKx.jpg" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
         <div>
             <div class="brand-name">𝗦𝗚 𝗧𝗢𝗣𝗨𝗣</div>
             <div class="brand-sub">Bot Control Panel</div>
@@ -238,5 +245,11 @@ async function submitForm(e){
     }catch(ex){ err.innerText = "Network error"; }
 }
 </script>
+
+<div class="sg-support" aria-label="SG TOPUP support">
+  <a class="sg-wa" href="https://wa.me/8801785278976" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+  <a class="sg-tg" href="https://t.me/SGTOPUPSHOPOFFER" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram Offer</a>
+  <span class="sg-number">01785278976</span>
+</div>
 </body>
 </html>
