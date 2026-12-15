@@ -455,14 +455,21 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
   .modal{max-width:100%;border-radius:20px 20px 0 0;max-height:86svh;padding:18px 14px calc(20px + env(safe-area-inset-bottom))}
   .nav{padding:7px 8px calc(8px + env(safe-area-inset-bottom));min-height:64px}
 }
+
+/* SG TOPUP support links */
+.sg-support{position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 10px;border:1px solid rgba(226,192,109,.28);border-radius:15px;background:rgba(12,14,12,.94);backdrop-filter:blur(16px);box-shadow:0 10px 35px rgba(0,0,0,.45)}
+.sg-support a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.14);background:#171a16;white-space:nowrap}
+.sg-support a.sg-wa{background:#128c54;border-color:#21a568}.sg-support a.sg-tg{background:#1677a8;border-color:#2395ca}.sg-support a.sg-old{background:#26251f}
+.sg-support .sg-number{font:700 10px JetBrains Mono,monospace;color:#d8cfbc;white-space:nowrap}
+@media(max-width:390px){.sg-support{gap:5px;padding:7px}.sg-support a{font-size:10px;padding:7px 9px}.sg-support .sg-number{display:none}}
 </style>
 </head>
 <body>
 
 <div class="topbar">
     <div class="tb-left">
-        <div class="tb-logo"><img src="/assets/logo.png" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
-        <div class="tb-brand">𝗗𝗘𝗩 𝗔𝗕𝗜𝗥<span> 𝗚𝗟𝗢𝗥𝗬</span></div>
+        <div class="tb-logo"><img src="https://iili.io/ouSkfKx.jpg" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
+        <div class="tb-brand">𝗦𝗚<span> 𝗧𝗢𝗣𝗨𝗣</span></div>
         <div class="tb-pill pro-badge" aria-label="PRO badge"><i class="fa-solid fa-crown pro-mark" aria-hidden="true"></i><span>PRO</span></div>
     </div>
     <div class="tb-right">
@@ -1148,7 +1155,7 @@ function renderClanBundleParts(cid, clanTeams, accs, logs, statsData){
         <div class="clan-hero">
             <div class="ch-pill"><i class="fa-solid fa-star"></i>${activeMatchesSum > 0 ? `${activeMatchesSum} LIVE MATCHES` : `${clanTeams.length} SQUAD${clanTeams.length > 1 ? "S" : ""}`}</div>
             <div class="ch-top"><div class="ch-left">
-                <div class="ch-avatar"><img src="/assets/logo.png" alt="SG TOPUP SHOP GUILD GLORY PRO"><span class="lv">LV.${lv}</span></div>
+                <div class="ch-avatar"><img src="https://iili.io/ouSkfKx.jpg" alt="SG TOPUP SHOP GUILD GLORY PRO"><span class="lv">LV.${lv}</span></div>
                 <div style="min-width:0">
                     <div class="ch-title">${esc(clanName)}</div>
                     ${slogan ? `<div class="ch-slogan">"${esc(slogan)}"</div>` : ""}
@@ -1858,5 +1865,11 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState 
 
 loadMe().then(()=>{ loadBots(); checkNotices(); });
 </script>
+
+<div class="sg-support" aria-label="SG TOPUP support">
+  <a class="sg-wa" href="https://wa.me/8801785278976" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+  <a class="sg-tg" href="https://t.me/SGTOPUPSHOPOFFER" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram Offer</a>
+  <span class="sg-number">01785278976</span>
+</div>
 </body>
 </html>
