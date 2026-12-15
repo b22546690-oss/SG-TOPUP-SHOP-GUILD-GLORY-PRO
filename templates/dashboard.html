@@ -456,7 +456,7 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
   .nav{padding:7px 8px calc(8px + env(safe-area-inset-bottom));min-height:64px}
 }
 
-/* BAYZID 777 mobile usability + low-render-cost pass */
+/* SG-TOPUP mobile usability + low-render-cost pass */
 @media(max-width:600px){
   .shell{width:100%;padding-left:10px;padding-right:10px}
   .topbar{gap:8px;flex-wrap:wrap}
@@ -500,7 +500,7 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
 
 
 
-/* === BAYZID GLORY / CONTRAST-SAFE LIGHT UI === */
+/* === SG-TOPUP / CONTRAST-SAFE LIGHT UI === */
 :root{--bg:#f3f6fb;--card:#fff;--line:#dce4ef;--line2:#c7d2e2;--text:#172033;--dim:#52627a;--muted:#718096;--gold:#b77900;--gold2:#f5b900;--green:#15803d;--red:#dc2626;--cyan:#087e9b;--blue:#2563eb;--violet:#6d28d9}
 html{background:#f3f6fb}
 body{background:radial-gradient(ellipse at 8% 0%,rgba(250,204,21,.16),transparent 32%),radial-gradient(ellipse at 94% 10%,rgba(37,99,235,.10),transparent 30%),linear-gradient(145deg,#fff 0%,#f4f7fc 52%,#edf3fb 100%)!important;color:var(--text)!important}
@@ -534,7 +534,7 @@ button:active,.btn:active{transform:scale(.98)}
 @media(max-width:600px){.shell{width:min(100% - 22px,980px)!important}.card{border-radius:16px!important}.topbar{padding:10px 12px!important}}
 
 
-/* BAYZID 777 — unified emerald / signal-red design system */
+/* SG-TOPUP — unified emerald / signal-red design system */
 :root{
  --bg:#07130f!important;--panel:#0d2119!important;--panel2:#123126!important;
  --line:rgba(109,255,177,.16)!important;--line2:rgba(109,255,177,.28)!important;
@@ -585,8 +585,8 @@ img{max-width:100%}
 @media(max-width:700px){.wrap,.container{padding-left:14px!important;padding-right:14px!important}.card,.panel,.box{border-radius:17px!important}}
 
 
-/* === BAYZID 777 MOBILE NAV + CONTRAST + MODAL PATCH === */
-.nav.bayzid-bottom-nav{
+/* === SG-TOPUP MOBILE NAV + CONTRAST + MODAL PATCH === */
+.nav.sg-topup-bottom-nav{
  position:fixed!important;left:50%!important;transform:translateX(-50%)!important;
  bottom:0!important;width:min(100%,620px)!important;min-height:76px!important;
  padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;
@@ -596,7 +596,7 @@ img{max-width:100%}
  border-radius:20px 20px 0 0!important;box-shadow:0 -12px 38px rgba(0,0,0,.48)!important;
  z-index:9999!important;
 }
-.nav.bayzid-bottom-nav .nav-btn{
+.nav.sg-topup-bottom-nav .nav-btn{
  min-width:0!important;min-height:52px!important;padding:7px 3px!important;
  border:1px solid transparent!important;border-radius:14px!important;
  background:rgba(14,43,29,.72)!important;color:#a9c9b6!important;
@@ -604,17 +604,17 @@ img{max-width:100%}
  justify-content:center!important;gap:5px!important;font-size:9px!important;
  font-weight:800!important;letter-spacing:.2px!important;white-space:nowrap!important;
 }
-.nav.bayzid-bottom-nav .nav-btn i{font-size:17px!important}
-.nav.bayzid-bottom-nav .nav-btn.active:not(.nav-home){background:rgba(39,229,138,.15)!important;color:#8dffc1!important;border-color:rgba(39,229,138,.3)!important}
-.nav.bayzid-bottom-nav .nav-btn.nav-home{
+.nav.sg-topup-bottom-nav .nav-btn i{font-size:17px!important}
+.nav.sg-topup-bottom-nav .nav-btn.active:not(.nav-home){background:rgba(39,229,138,.15)!important;color:#8dffc1!important;border-color:rgba(39,229,138,.3)!important}
+.nav.sg-topup-bottom-nav .nav-btn.nav-home{
  min-height:64px!important;margin-top:-18px!important;border-radius:18px!important;
  background:linear-gradient(145deg,#8dffc1,#27e58a 58%,#12bd70)!important;
  color:#052114!important;border:1px solid #a8ffd0!important;
  box-shadow:0 8px 25px rgba(39,229,138,.32)!important;
  transform:translateY(-1px) scale(1.04)!important;font-size:10px!important;
 }
-.nav.bayzid-bottom-nav .nav-btn.nav-home i{font-size:23px!important}
-.nav.bayzid-bottom-nav .nav-btn.nav-home.active{box-shadow:0 0 0 3px rgba(39,229,138,.14),0 10px 28px rgba(39,229,138,.38)!important}
+.nav.sg-topup-bottom-nav .nav-btn.nav-home i{font-size:23px!important}
+.nav.sg-topup-bottom-nav .nav-btn.nav-home.active{box-shadow:0 0 0 3px rgba(39,229,138,.14),0 10px 28px rgba(39,229,138,.38)!important}
 body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
 .card:not(.guild-card),.guild-card,.buy-banner,.clan-hero,.clan-map-wrap,.glory-chart-card,.squad-toolbar,.map-clan-box,.map-grp-node,.gcc-kpi,.gcc-svg-box,.modal,.notice-modal,.launch-modal-box,.premium-load .launch-modal-box{
  background:linear-gradient(150deg,#123a29 0%,#0b2419 100%)!important;
@@ -636,7 +636,7 @@ body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
 .lm-result-btn{margin-top:9px!important;background:linear-gradient(120deg,#8dffc1,#27e58a)!important;color:#052114!important;border:1px solid #a8ffd0!important}
 .lm-result-btn[hidden]{display:none!important}
 #squad-modal .modal,#details-modal .modal{background:linear-gradient(150deg,#16452f,#092117)!important;color:#f2fff7!important}
-@media(max-width:380px){.nav.bayzid-bottom-nav{gap:4px!important;padding-left:7px!important;padding-right:7px!important}.nav.bayzid-bottom-nav .nav-btn{font-size:8px!important}.nav.bayzid-bottom-nav .nav-btn i{font-size:15px!important}}
+@media(max-width:380px){.nav.sg-topup-bottom-nav{gap:4px!important;padding-left:7px!important;padding-right:7px!important}.nav.sg-topup-bottom-nav .nav-btn{font-size:8px!important}.nav.sg-topup-bottom-nav .nav-btn i{font-size:15px!important}}
 
 
 /* === GLOBAL READABILITY SAFETY NET: no pale surfaces with pale text === */
@@ -698,7 +698,7 @@ button.danger,.btn-danger,.btn-delete,.btn-stop,.danger{background:linear-gradie
 .bg-white,.bg-light,.light-bg,.white-card,[class*="bg-white"],[class*="bg-light"],.card [style*="background:#fff"],.card [style*="background: #fff"],.card [style*="background:white"],.card [style*="background: white"],.modal [style*="background:#fff"],.modal [style*="background: #fff"],.modal [style*="background:white"],.modal [style*="background: white"]{background:#123a29!important;color:#f2fff7!important;border-color:rgba(141,255,193,.2)!important}
 .text-dark,.text-black,[class*="text-dark"],[class*="text-black"]{color:#dff5e7!important}
 .card :is(table,thead,tbody,tr,td,th),.modal :is(table,thead,tbody,tr,td,th){color:#e9fff1!important;border-color:rgba(141,255,193,.15)!important}
-.nav.bayzid-bottom-nav{background:rgba(5,22,15,.97)!important}
+.nav.sg-topup-bottom-nav{background:rgba(5,22,15,.97)!important}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8dffc1!important;outline-offset:2px}
 @media(max-width:600px){.topbar{border-radius:0 0 16px 16px!important}}
 
@@ -766,7 +766,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 
 <div class="topbar">
     <div class="tb-left">
-        <div class="tb-logo"><img src="https://iili.io/oTgpGUu.jpg" alt="BAYZID 777"></div>
+        <div class="tb-logo"><img src="https://iili.io/oTgpGUu.jpg" alt="SG-TOPUP"></div>
         <div class="tb-brand">SG-TOPUP</div>
         <div class="tb-pill pro-badge" aria-label="PRO badge"><i class="fa-solid fa-crown pro-mark" aria-hidden="true"></i><span>PRO</span></div>
     </div>
@@ -942,7 +942,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <!-- Bottom nav -->
-<nav class="nav bayzid-bottom-nav" aria-label="Main navigation">
+<nav class="nav sg-topup-bottom-nav" aria-label="Main navigation">
     <button class="nav-btn" data-tab="coupons" onclick="switchTab('coupons',this)"><i class="fa-solid fa-wallet"></i><span>Credits</span></button>
     <button class="nav-btn" data-tab="history" onclick="switchTab('history',this)"><i class="fa-solid fa-clock-rotate-left"></i><span>Activity</span></button>
     <button class="nav-btn nav-home active" data-tab="home" onclick="switchTab('home',this)"><i class="fa-solid fa-house"></i><span>HOME</span></button>
@@ -966,7 +966,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <button class="notice-x" type="button" aria-label="Close" onclick="closeChannelPopup()"><i class="fa-solid fa-xmark"></i></button>
     <div class="notice-check"><i class="fa-brands fa-telegram"></i></div>
     <div class="notice-title" id="channel-join-title">Join Our Official Channel</div>
-    <div class="notice-msg">BAYZID 777-এর আপডেট, ঘোষণা ও গুরুত্বপূর্ণ খবর পেতে আমাদের অফিসিয়াল Codex Lab Telegram Channel-এ যুক্ত হন।</div>
+    <div class="notice-msg">SG-TOPUP-এর আপডেট, ঘোষণা ও গুরুত্বপূর্ণ খবর পেতে আমাদের অফিসিয়াল Codex Lab Telegram Channel-এ যুক্ত হন।</div>
     <div style="display:grid;gap:9px">
       <a class="notice-btn" href="https://t.me/Codex_Lab" target="_blank" rel="noopener" onclick="closeChannelPopup()" style="display:block;text-align:center;text-decoration:none"> <i class="fa-brands fa-telegram"></i> Join Official Channel</a>
       <button type="button" class="notice-btn" onclick="closeChannelPopup()" style="background:rgba(255,255,255,.08);color:#eee;border:1px solid rgba(255,255,255,.13)">Maybe Later</button>
@@ -1435,7 +1435,7 @@ function renderClanBundleParts(cid, clanTeams, accs, logs, statsData){
     const clanName = cInfo.clan_name || first.clan_name || ("Guild " + cid);
     const region = String(cInfo.region || first.region || "BD").toUpperCase();
     const lv = Number(cInfo.level || 1);
-    const slogan = cInfo.slogan || "BAYZID Automated Glory Squad";
+    const slogan = cInfo.slogan || "SG-TOPUP Automated Glory Squad";
     const membersNum = Number(cInfo.member_count || 0), capacity = Number(cInfo.capacity || 55);
     const captainUid = cInfo.captain_uid ? String(cInfo.captain_uid) : "—";
     const clanTotalGlory = Number(cInfo.total_glory || 0), clanWeeklyGlory = Number(cInfo.weekly_glory || 0), weeklyGained = Number(cInfo.weekly_gained || 0);
@@ -1477,7 +1477,7 @@ function renderClanBundleParts(cid, clanTeams, accs, logs, statsData){
         <div class="clan-hero">
             <div class="ch-pill"><i class="fa-solid fa-star"></i>${activeMatchesSum > 0 ? `${activeMatchesSum} LIVE MATCHES` : `${clanTeams.length} SQUAD${clanTeams.length > 1 ? "S" : ""}`}</div>
             <div class="ch-top"><div class="ch-left">
-                <div class="ch-avatar"><img src="https://iili.io/oTgpGUu.jpg" alt="BAYZID 777"><span class="lv">LV.${lv}</span></div>
+                <div class="ch-avatar"><img src="https://iili.io/oTgpGUu.jpg" alt="SG-TOPUP"><span class="lv">LV.${lv}</span></div>
                 <div style="min-width:0">
                     <div class="ch-title">${esc(clanName)}</div>
                     ${slogan ? `<div class="ch-slogan">"${esc(slogan)}"</div>` : ""}
@@ -1920,7 +1920,7 @@ async function copySquadValue(button){
 
 function downloadSquadInfo(){
     if(!currentSquadExport||!currentSquadExport.bots.length){toast("No squad data to download","error");return;}
-    const lines=["BAYZID 777 — SQUAD INFO","Guild ID: "+currentSquadExport.clanId,"",...currentSquadExport.bots.flatMap((bot,index)=>[
+    const lines=["SG-TOPUP — SQUAD INFO","Guild ID: "+currentSquadExport.clanId,"",...currentSquadExport.bots.flatMap((bot,index)=>[
         "BOT "+(index+1),"Name: "+bot.nickname,"Level: "+bot.level,"Region: "+bot.region,
         "Account ID: "+bot.account_id,"UID: "+bot.auth_uid,"Password: "+bot.password,"JWT Token: "+bot.token,""
     ])];
