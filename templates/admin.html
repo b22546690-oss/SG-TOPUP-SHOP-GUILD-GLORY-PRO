@@ -208,6 +208,13 @@ button.adm-sm.danger{background:rgba(248,113,113,.1);border-color:rgba(248,113,1
 /* Emblem Fix & Size Lock */
 img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important;padding:0!important;margin:0!important;transform:none!important;background:#0c0d0a!important}
 .tb-ic,.lg-ic{flex:0 0 auto!important;aspect-ratio:1/1!important;box-sizing:border-box!important;overflow:hidden!important}
+
+/* SG TOPUP support links */
+.sg-support{position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 10px;border:1px solid rgba(226,192,109,.28);border-radius:15px;background:rgba(12,14,12,.94);backdrop-filter:blur(16px);box-shadow:0 10px 35px rgba(0,0,0,.45)}
+.sg-support a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.14);background:#171a16;white-space:nowrap}
+.sg-support a.sg-wa{background:#128c54;border-color:#21a568}.sg-support a.sg-tg{background:#1677a8;border-color:#2395ca}.sg-support a.sg-old{background:#26251f}
+.sg-support .sg-number{font:700 10px JetBrains Mono,monospace;color:#d8cfbc;white-space:nowrap}
+@media(max-width:390px){.sg-support{gap:5px;padding:7px}.sg-support a{font-size:10px;padding:7px 9px}.sg-support .sg-number{display:none}}
 </style>
 </head>
 <body>
@@ -215,7 +222,7 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
 <div id="login-screen">
     <div class="login-screen-inner"><div class="login-card">
         <div class="lg-head">
-            <div class="lg-ic"><img src="/assets/logo.png" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
+            <div class="lg-ic"><img src="https://iili.io/ouSkfKx.jpg" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
             <div><div class="lg-title">ADMIN / OWNER</div><div class="lg-sub">𝗦𝗚 𝗧𝗢𝗣𝗨𝗣 • Master Access</div></div>
         </div>
         <form onsubmit="submitPw(event)">
@@ -234,7 +241,7 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
 <div class="shell">
     <div class="topbar">
         <div class="tb-left">
-            <div class="tb-ic"><img src="/assets/logo.png" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
+            <div class="tb-ic"><img src="https://iili.io/ouSkfKx.jpg" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
             <div>
                 <div class="tb-name">ADMIN PANEL <span class="role-badge" id="adm-role-badge">ADMIN</span></div>
                 <div class="tb-sub">𝗦𝗚 𝗧𝗢𝗣𝗨𝗣 • Master Control</div>
@@ -1055,5 +1062,11 @@ document.getElementById("pw-toggle").addEventListener("click",()=>{
     password.type=visible?"text":"password";button.setAttribute("aria-pressed",String(visible));button.setAttribute("aria-label",visible?"Hide password":"Show password");button.innerHTML=visible?'<i class="fa-solid fa-eye-slash"></i>':'<i class="fa-solid fa-eye"></i>';
 });
 </script>
+
+<div class="sg-support" aria-label="SG TOPUP support">
+  <a class="sg-wa" href="https://wa.me/8801785278976" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
+  <a class="sg-tg" href="https://t.me/SGTOPUPSHOPOFFER" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram Offer</a>
+  <span class="sg-number">01785278976</span>
+</div>
 </body>
 </html>
