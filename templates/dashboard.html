@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>SG TOPUP SHOP GUILD GLORY PRO — Panel</title>
+<title>𝗦𝗚 𝗧𝗢𝗣𝗨𝗣 — Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -111,7 +111,7 @@ body{
 .field input:focus,.field select:focus{border-color:rgba(226,192,109,.7);box-shadow:0 0 0 3px rgba(226,192,109,.12);background:rgba(16,18,14,.8)}
 
 .launch-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 13px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);margin-bottom:14px}
-.launch-footer .lf-note{font-size:11px;color:#b8bdb2;display:flex;align-items:center;gap:7px;line-height:1.4}
+.launch-footer .lf-note{font-size:11px;color:#b8bdb2;display:flex;align-items:center;gap:7px;line-height:1.4;flex:1;min-width:200px}
 .launch-footer .lf-note i{color:#e2c06d;flex-shrink:0}
 .launch-footer .lf-cost{font:700 11px JetBrains Mono,monospace;color:#ecd084;padding:4px 10px;border-radius:6px;background:rgba(226,192,109,.12);border:1px solid rgba(226,192,109,.25);white-space:nowrap}
 
@@ -455,319 +455,14 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
   .modal{max-width:100%;border-radius:20px 20px 0 0;max-height:86svh;padding:18px 14px calc(20px + env(safe-area-inset-bottom))}
   .nav{padding:7px 8px calc(8px + env(safe-area-inset-bottom));min-height:64px}
 }
-
-/* SG-TOPUP mobile usability + low-render-cost pass */
-@media(max-width:600px){
-  .shell{width:100%;padding-left:10px;padding-right:10px}
-  .topbar{gap:8px;flex-wrap:wrap}
-  .tb-left{flex:1 1 150px}.tb-right{gap:5px}
-  .tb-pill{max-width:45vw;overflow:hidden;text-overflow:ellipsis}
-  .card{padding:14px;border-radius:15px}
-  .gc-cards-grid{grid-template-columns:minmax(0,1fr)!important;gap:10px}
-  .guild-card{min-width:0;padding:13px;gap:10px}
-  .gc-head{align-items:flex-start;flex-wrap:wrap}
-  .gc-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .gc-kpi-cell{padding:9px 8px}
-  .gc-kpi-cell .v{font-size:13px}
-  .ch-top{padding-right:0}
-  .ch-pill{position:static;margin-bottom:10px}
-  .clan-map-grid{grid-template-columns:minmax(0,1fr);gap:9px}
-  .map-svg{height:42px;min-height:42px;transform:rotate(90deg)}
-  .map-groups-col{display:grid;grid-template-columns:minmax(0,1fr)}
-  .squad-toolbar{align-items:stretch}
-  .sq-filters{width:100%;max-width:100%}
-  .sq-tools{min-width:0;width:100%}
-  .sq-search{max-width:none}
-  .gcc-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .gcc-kpi{padding:7px 6px}.gcc-kpi .v{font-size:12px}
-  .gcc-bar-row{grid-template-columns:70px minmax(0,1fr) 62px;gap:6px}
-  .gcc-bar-row .lbl,.gcc-bar-row .num{font-size:9px}
-  .modal,.notice-modal,.launch-modal-box,.rei-pop-card{max-height:calc(100dvh - 28px);overflow-y:auto;width:100%;max-width:100%}
-  .dtl-bar{grid-template-columns:1fr}
-  .dtl-bot-acts{width:100%;flex-wrap:wrap}
-  .dtl-btn{flex:1}
-  .nav{padding-bottom:calc(7px + env(safe-area-inset-bottom))}
-}
-@media(max-width:380px){
-  .tb-brand{font-size:11px}.tb-pill{font-size:9px;padding:5px 6px}
-  .gcc-kpis{grid-template-columns:1fr}
-  .gc-kpi-cell .v{font-size:12px}
-  .launch-steps{gap:5px;padding:9px 7px}.launch-step{gap:4px}.launch-step b{font-size:9px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
-}
-
-
-
-/* === SG-TOPUP / CONTRAST-SAFE LIGHT UI === */
-:root{--bg:#f3f6fb;--card:#fff;--line:#dce4ef;--line2:#c7d2e2;--text:#172033;--dim:#52627a;--muted:#718096;--gold:#b77900;--gold2:#f5b900;--green:#15803d;--red:#dc2626;--cyan:#087e9b;--blue:#2563eb;--violet:#6d28d9}
-html{background:#f3f6fb}
-body{background:radial-gradient(ellipse at 8% 0%,rgba(250,204,21,.16),transparent 32%),radial-gradient(ellipse at 94% 10%,rgba(37,99,235,.10),transparent 30%),linear-gradient(145deg,#fff 0%,#f4f7fc 52%,#edf3fb 100%)!important;color:var(--text)!important}
-.topbar{background:rgba(255,255,255,.94)!important;border-bottom:1px solid var(--line)!important;box-shadow:0 5px 20px rgba(30,50,80,.07)}
-.tb-brand,.card-title,.bb-title,.ch-title,.acc-name,.tx-title{color:#172033!important}
-.tb-brand span{color:#b77900!important}.tb-pill{background:#f1f5f9!important;color:#334155!important;border-color:#dbe3ee!important}
-.tb-pill i{color:#b77900!important}.tb-logo,.ch-avatar,.bb-ic,.card-ic,.empty-groups .box{background:#eff4fb!important;border-color:#d8e2ef!important;color:#315078!important}
-.avatar-menu{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 14px 35px rgba(15,23,42,.16)!important}
-.avatar-menu button{background:transparent!important;color:#26354b!important;box-shadow:none!important}.avatar-menu button:hover{background:#eff6ff!important;color:#1d4ed8!important}
-.card,.buy-banner,.clan-hero,.clan-map-wrap,.glory-chart-card,.squad-toolbar,.modal,.notice-modal,.launch-modal-box{background:#fff!important;border:1px solid var(--line)!important;box-shadow:0 10px 28px rgba(24,45,75,.07)!important;color:#172033!important;backdrop-filter:none!important}
-.card-head{border-color:#e8edf4!important}.card-title{color:#172033!important}
-.bb-sub,.field label,.launch-caption,.launch-step,.ch-slogan,.ch-subid,.empty-groups,.gh-r,.tx-time,.tx-row .tx-time{color:#52627a!important}
-.bb-sub b{color:#9a6500!important}
-.field input,.field select,.sq-search,.search-input{background:#fff!important;color:#172033!important;border:1px solid #c7d2e2!important;box-shadow:none!important}
-.field input::placeholder,.sq-search::placeholder{color:#8795a8!important}.field select option{background:#fff!important;color:#172033!important}
-.field input:focus,.field select:focus{border-color:#3b82f6!important;box-shadow:0 0 0 3px rgba(59,130,246,.13)!important}
-.launch-steps,.launch-footer{background:#f5f8fd!important;border-color:#dce5f0!important}
-.launch-step{color:#52627a!important}.launch-step b{color:#334155!important}.launch-step span{background:#fff!important;color:#334155!important;border-color:#cbd5e1!important}
-.launch-step.current{color:#1d4ed8!important}.launch-step.current span{background:#2563eb!important;color:#fff!important}
-.launch-btn{background:linear-gradient(135deg,#facc15,#eab308)!important;color:#422006!important;box-shadow:0 8px 18px rgba(202,138,4,.2)!important}
-.launch-btn.insufficient{background:#e2e8f0!important;color:#475569!important}.launch-btn.cooldown{background:#fef3c7!important;color:#92400e!important}
-.sq-chip{background:#f8fafc!important;color:#475569!important;border-color:#dbe3ee!important}.sq-chip.active{background:#2563eb!important;color:#fff!important;border-color:#2563eb!important}
-.sq-mini-btn,.ch-sync-btn{background:#eff6ff!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
-.pro-badge{background:#fef3c7!important;color:#92400e!important;border-color:#fcd34d!important}.ch-pill{background:#15803d!important;color:#fff!important}
-.gh-r .ref{background:#eff6ff!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
-.empty-groups .t1{color:#334155!important}.empty-groups .t2{color:#64748b!important}
-.tx-ic{background:#eff6ff!important;color:#2563eb!important}.tx-amt{font-weight:800!important}.tx-amt.out{color:#dc2626!important}
-.msg.ok{background:#dcfce7!important;color:#166534!important}.msg.err{background:#fee2e2!important;color:#991b1b!important}
-button,.btn{transition:transform .18s,filter .18s,box-shadow .18s}
-button:active,.btn:active{transform:scale(.98)}
-@media(max-width:600px){.shell{width:min(100% - 22px,980px)!important}.card{border-radius:16px!important}.topbar{padding:10px 12px!important}}
-
-
-/* SG-TOPUP — unified emerald / signal-red design system */
-:root{
- --bg:#07130f!important;--panel:#0d2119!important;--panel2:#123126!important;
- --line:rgba(109,255,177,.16)!important;--line2:rgba(109,255,177,.28)!important;
- --gold:#27e58a!important;--gold2:#19c978!important;--gold-light:#8dffc1!important;
- --green:#27e58a!important;--green2:#12a866!important;--emerald:#27e58a!important;
- --red:#ff5263!important;--danger:#ff5263!important;
- --text:#f2fff7!important;--dim:#b0c8bb!important;--muted:#789487!important;
- --cyan:#27e58a!important;--blue:#27e58a!important;--violet:#27e58a!important;
-}
-html,body{color:#f2fff7!important;background-color:#07130f!important}
-body{background-image:radial-gradient(ellipse at 8% 0%,rgba(39,229,138,.16),transparent 38%),radial-gradient(ellipse at 95% 92%,rgba(255,82,99,.075),transparent 32%),linear-gradient(145deg,#06110d 0%,#0b1d15 52%,#07130f 100%)!important}
-header,.topbar,.navbar,.bottom-nav,.sidebar,.nav,.menu,.modal,.modal-content,.card,.panel,.box,.feature,.visual,.hero,.section,.api-card,.keybox,.tabs,.auth-card,.login-card{
- border-color:rgba(109,255,177,.17)!important
-}
-.card,.panel,.box,.feature,.visual,.api-card,.keybox,.auth-card,.login-card{
- background:linear-gradient(145deg,rgba(17,48,35,.96),rgba(9,27,19,.98))!important;
- box-shadow:0 18px 55px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035)!important
-}
-a{color:#72ffb2}
-button,.btn,.tab,.nav-btn,.copy,.copy-small,.btn-act,.btn-details,.btn-squad,.btn-violet{
- border-color:rgba(109,255,177,.22)!important;
- background:linear-gradient(135deg,#123b29,#0c281c)!important;
- color:#eafff2!important
-}
-button:hover,.btn:hover,.nav-btn:hover,.btn-act:hover,.btn-details:hover{
- border-color:#27e58a!important;background:linear-gradient(135deg,#18583a,#103c29)!important
-}
-button.primary,.btn.primary,.btn.gold,.btn-gold,.lg-btn,.launch-btn,.btn-restart,.notice-btn,
-form .btn#submit-btn,.tab.active,.tabs .tab.active{
- color:#03140b!important;background:linear-gradient(120deg,#8dffc1,#27e58a 58%,#12bd70)!important;
- border-color:#8dffc1!important;box-shadow:0 8px 25px rgba(39,229,138,.2)!important
-}
-button.danger,.btn-danger,.btn-delete,.btn-stop,.btn.danger,.delete,.remove{
- color:#fff0f1!important;background:linear-gradient(130deg,#ff7180,#e52e48)!important;border-color:#ff7180!important
-}
-input,select,textarea{
- background:#071a12!important;color:#f2fff7!important;border-color:rgba(109,255,177,.2)!important
-}
-input::placeholder,textarea::placeholder{color:#789487!important}
-input:focus,select:focus,textarea:focus{border-color:#27e58a!important;box-shadow:0 0 0 3px rgba(39,229,138,.13)!important;outline:none}
-h1,h2,h3,h4,strong,b{color:#f2fff7}
-small,.muted,.dim,.subtitle,.description{color:#a6c1b1}
-.badge,.status,.tag,.eyebrow,.tagline{color:#8dffc1}
-.err,.error,.danger-text,.text-danger{color:#ff7180!important}
-.success,.success-text,.text-success{color:#5dffa8!important}
-hr,.divider{border-color:rgba(109,255,177,.14)!important}
-img{max-width:100%}
-@media(max-width:700px){.wrap,.container{padding-left:14px!important;padding-right:14px!important}.card,.panel,.box{border-radius:17px!important}}
-
-
-/* === SG-TOPUP MOBILE NAV + CONTRAST + MODAL PATCH === */
-.nav.sg-topup-bottom-nav{
- position:fixed!important;left:50%!important;transform:translateX(-50%)!important;
- bottom:0!important;width:min(100%,620px)!important;min-height:76px!important;
- padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;
- display:grid!important;grid-template-columns:1fr 1fr 1.22fr 1fr 1fr!important;
- gap:7px!important;background:rgba(5,22,15,.97)!important;
- border:1px solid rgba(93,255,168,.2)!important;border-bottom:0!important;
- border-radius:20px 20px 0 0!important;box-shadow:0 -12px 38px rgba(0,0,0,.48)!important;
- z-index:9999!important;
-}
-.nav.sg-topup-bottom-nav .nav-btn{
- min-width:0!important;min-height:52px!important;padding:7px 3px!important;
- border:1px solid transparent!important;border-radius:14px!important;
- background:rgba(14,43,29,.72)!important;color:#a9c9b6!important;
- display:flex!important;flex-direction:column!important;align-items:center!important;
- justify-content:center!important;gap:5px!important;font-size:9px!important;
- font-weight:800!important;letter-spacing:.2px!important;white-space:nowrap!important;
-}
-.nav.sg-topup-bottom-nav .nav-btn i{font-size:17px!important}
-.nav.sg-topup-bottom-nav .nav-btn.active:not(.nav-home){background:rgba(39,229,138,.15)!important;color:#8dffc1!important;border-color:rgba(39,229,138,.3)!important}
-.nav.sg-topup-bottom-nav .nav-btn.nav-home{
- min-height:64px!important;margin-top:-18px!important;border-radius:18px!important;
- background:linear-gradient(145deg,#8dffc1,#27e58a 58%,#12bd70)!important;
- color:#052114!important;border:1px solid #a8ffd0!important;
- box-shadow:0 8px 25px rgba(39,229,138,.32)!important;
- transform:translateY(-1px) scale(1.04)!important;font-size:10px!important;
-}
-.nav.sg-topup-bottom-nav .nav-btn.nav-home i{font-size:23px!important}
-.nav.sg-topup-bottom-nav .nav-btn.nav-home.active{box-shadow:0 0 0 3px rgba(39,229,138,.14),0 10px 28px rgba(39,229,138,.38)!important}
-body{padding-bottom:calc(100px + env(safe-area-inset-bottom))!important}
-.card:not(.guild-card),.guild-card,.buy-banner,.clan-hero,.clan-map-wrap,.glory-chart-card,.squad-toolbar,.map-clan-box,.map-grp-node,.gcc-kpi,.gcc-svg-box,.modal,.notice-modal,.launch-modal-box,.premium-load .launch-modal-box{
- background:linear-gradient(150deg,#123a29 0%,#0b2419 100%)!important;
- color:#f2fff7!important;border-color:rgba(109,255,177,.22)!important;
- box-shadow:0 14px 38px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.045)!important;
-}
-.card-title,.bb-title,.ch-title,.gc-sq-id,.gcc-title,.notice-title,.modal-head h3,
-.notice-modal .notice-title,.notice-modal .notice-msg,.launch-modal-box,.launch-modal-box *{color:#f2fff7!important}
-.field input,.field select,.sq-search,.input,.map-clan-box,.gcc-kpi{background:#06170f!important;color:#f2fff7!important}
-.field label,.launch-caption,.launch-footer .lf-note,.tx-time,.gcc-kpi .l,.ch-slogan{color:#b5d0c0!important}
-.notice-modal-bg{z-index:10050!important;background:rgba(0,8,5,.88)!important;padding:18px!important}
-.notice-modal{width:min(100%,440px)!important;max-height:calc(100dvh - 36px)!important;overflow:auto!important;
- background:linear-gradient(150deg,#16452f,#092117)!important;border:1px solid rgba(141,255,193,.48)!important;
- box-shadow:0 24px 80px rgba(0,0,0,.72),0 0 35px rgba(39,229,138,.12)!important}
-.notice-check{background:rgba(39,229,138,.16)!important;border:1px solid #27e58a!important;color:#8dffc1!important}
-.notice-msg{color:#d3e9dc!important;font-size:13px!important;line-height:1.75!important}
-.notice-btn{background:linear-gradient(120deg,#8dffc1,#27e58a)!important;color:#052114!important;font-weight:900!important;border-radius:12px!important}
-.notice-x{background:#0b2419!important;color:#d9f8e6!important;border-color:rgba(141,255,193,.28)!important}
-.lm-result-btn{margin-top:9px!important;background:linear-gradient(120deg,#8dffc1,#27e58a)!important;color:#052114!important;border:1px solid #a8ffd0!important}
-.lm-result-btn[hidden]{display:none!important}
-#squad-modal .modal,#details-modal .modal{background:linear-gradient(150deg,#16452f,#092117)!important;color:#f2fff7!important}
-@media(max-width:380px){.nav.sg-topup-bottom-nav{gap:4px!important;padding-left:7px!important;padding-right:7px!important}.nav.sg-topup-bottom-nav .nav-btn{font-size:8px!important}.nav.sg-topup-bottom-nav .nav-btn i{font-size:15px!important}}
-
-
-/* === GLOBAL READABILITY SAFETY NET: no pale surfaces with pale text === */
-:root{color-scheme:dark}
-.card,.card *,.buy-banner,.buy-banner *,.modal,.modal *,.notice-modal,.notice-modal *,
-.launch-modal-box,.launch-modal-box *,.avatar-menu,.avatar-menu *,.rei-pop-card,.rei-pop-card *,
-.squad-modal,.squad-modal *,.guild-card,.guild-card *{text-shadow:none}
-.card:not(.guild-card),.buy-banner,.modal,.notice-modal,.launch-modal-box,.rei-pop-card,
-.avatar-menu,.squad-toolbar,.clan-hero,.clan-map-wrap,.glory-chart-card,.map-clan-box,
-.gcc-kpi,.gcc-svg-box,.empty-groups .box,.tx-row,.account-row,.bot-row{
- background-color:#0d2419!important;color:#f2fff7!important;border-color:rgba(109,255,177,.2)!important
-}
-.card :is(h1,h2,h3,h4,.title,.card-title,.bb-title,.ch-title,.acc-name,.tx-title,.label,.value),
-.modal :is(h1,h2,h3,h4,label,strong,b),.notice-modal :is(h1,h2,h3,h4,strong,b),
-.launch-modal-box :is(h1,h2,h3,h4,strong,b){color:#f2fff7!important}
-.card :is(p,small,.muted,.dim,.subtitle,.description,.hint,.desc,.tx-time,.sub),
-.modal :is(p,small,.muted,.dim),.notice-modal p,.launch-modal-box .lm-sub{color:#b6d0c0!important}
-.card :is(input,select,textarea),.modal :is(input,select,textarea),
-.notice-modal :is(input,select,textarea),.launch-modal-box :is(input,select,textarea){
- background:#06170f!important;color:#f2fff7!important;border-color:rgba(141,255,193,.24)!important
-}
-.card :is(input,select,textarea)::placeholder,.modal :is(input,select,textarea)::placeholder{color:#789487!important}
-.card :is(table,thead,tbody,tr,td,th),.modal :is(table,thead,tbody,tr,td,th){color:#e9fff1!important;border-color:rgba(141,255,193,.15)!important}
-.card :is(.white,.text-white,.text-dark,.text-black),.modal :is(.white,.text-white,.text-dark,.text-black){color:#eafff2!important}
-.card :is(.bg-white,.bg-light,.light-bg),.modal :is(.bg-white,.bg-light,.light-bg){background:#123a29!important;color:#f2fff7!important}
-.card :is(.badge,.tag,.chip,.pill){background:rgba(39,229,138,.15)!important;color:#a8ffd0!important;border-color:rgba(39,229,138,.28)!important}
-.card .danger,.modal .danger,.text-danger{color:#ff8794!important}
-.card .success,.modal .success,.text-success{color:#70ffae!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8dffc1!important;outline-offset:2px}
-
-
-/* FINAL DESIGN OVERRIDE — consistent green/red visual system */
-:root{color-scheme:dark!important;--bg:#07130f!important;--card:#0d2419!important;--line:rgba(109,255,177,.2)!important;--text:#f2fff7!important;--dim:#b6d0c0!important;--muted:#91ad9d!important;--gold:#27e58a!important;--green:#27e58a!important;--red:#ff5263!important}
-html,body{background-color:#07130f!important;color:#f2fff7!important}
-body{background:radial-gradient(ellipse 68% 44% at 14% 4%,rgba(39,229,138,.14),transparent 55%),radial-gradient(ellipse 56% 40% at 88% 12%,rgba(255,82,99,.08),transparent 55%),linear-gradient(155deg,#06110d 0%,#0b1d15 52%,#07130f 100%)!important}
-.topbar{background:linear-gradient(110deg,#123b29 0%,#0b2419 62%,#35151d 100%)!important;border:1px solid rgba(109,255,177,.24)!important;border-bottom:1px solid rgba(255,82,99,.28)!important;border-radius:0 0 18px 18px!important;box-shadow:0 12px 34px rgba(0,0,0,.32)!important;color:#f2fff7!important}
-.tb-brand,.tb-brand span{color:#f2fff7!important}.tb-brand span{color:#8dffc1!important}
-.tb-pill{background:rgba(5,22,15,.62)!important;color:#eafff2!important;border:1px solid rgba(141,255,193,.22)!important}
-.tb-pill i{color:#8dffc1!important}.tb-logo{background:#0d2419!important;border:2px solid #27e58a!important}
-.tb-avatar{background:linear-gradient(135deg,#8dffc1,#27e58a)!important;color:#052114!important;border:1px solid #a8ffd0!important}
-.avatar-menu{background:linear-gradient(150deg,#123a29,#0b2419)!important;border:1px solid rgba(141,255,193,.28)!important;color:#f2fff7!important}
-.avatar-menu button{background:rgba(6,23,15,.65)!important;color:#eafff2!important}.avatar-menu button:hover{background:#18583a!important;color:#fff!important}
-.shell{color:#f2fff7!important}
-.card,.guild-card,.buy-banner,.clan-hero,.clan-map-wrap,.glory-chart-card,.squad-toolbar,.modal,.notice-modal,.launch-modal-box,.gc-bot-tile,.rei-pop-card,.map-clan-box,.map-grp-node,.gcc-kpi,.gcc-svg-box,.empty-groups .box,.tx-row,.account-row,.bot-row{background:linear-gradient(150deg,#123a29 0%,#0b2419 100%)!important;color:#f2fff7!important;border:1px solid rgba(109,255,177,.22)!important;box-shadow:0 14px 38px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.04)!important}
-.card-head,.card-title,.bb-title,.ch-title,.acc-name,.tx-title,.notice-title,.modal-head h3{color:#f2fff7!important}
-.card p,.card small,.bb-sub,.field label,.launch-caption,.launch-step,.ch-slogan,.ch-subid,.empty-groups,.gh-r,.tx-time,.description,.subtitle,.hint,.muted,.dim{color:#b6d0c0!important}
-.card-ic,.bb-ic,.ch-avatar,.empty-groups .box{background:rgba(39,229,138,.13)!important;color:#8dffc1!important;border:1px solid rgba(141,255,193,.2)!important}
-.field input,.field select,.sq-search,.search-input,input,select,textarea{background:#06170f!important;color:#f2fff7!important;border:1px solid rgba(141,255,193,.24)!important}
-.field input::placeholder,.sq-search::placeholder,input::placeholder,textarea::placeholder{color:#789487!important}
-.field select option,select option{background:#0d2419!important;color:#f2fff7!important}
-.launch-steps,.launch-footer{background:#0a2016!important;border-color:rgba(141,255,193,.18)!important;color:#dff5e7!important}
-.launch-step span{background:#123a29!important;color:#eafff2!important;border-color:rgba(141,255,193,.22)!important}
-.launch-step.current{color:#8dffc1!important}.launch-step.current span{background:#27e58a!important;color:#052114!important}
-button,.btn,.sq-mini-btn,.ch-sync-btn{background:linear-gradient(135deg,#123b29,#0c281c)!important;color:#eafff2!important;border:1px solid rgba(141,255,193,.24)!important}
-button.primary,.btn.primary,.launch-btn,.notice-btn,.tab.active,.sq-chip.active{background:linear-gradient(120deg,#8dffc1,#27e58a 58%,#12bd70)!important;color:#052114!important;border-color:#8dffc1!important}
-button.danger,.btn-danger,.btn-delete,.btn-stop,.danger{background:linear-gradient(130deg,#ff7180,#e52e48)!important;color:#fff!important;border-color:#ff7180!important}
-.sq-chip,.pro-badge,.ch-pill,.gh-r .ref,.tx-ic{background:rgba(39,229,138,.14)!important;color:#a8ffd0!important;border-color:rgba(141,255,193,.22)!important}
-.tx-amt.out,.err,.error,.text-danger{color:#ff8794!important}.success,.msg.ok,.text-success{color:#70ffae!important}
-.bg-white,.bg-light,.light-bg,.white-card,[class*="bg-white"],[class*="bg-light"],.card [style*="background:#fff"],.card [style*="background: #fff"],.card [style*="background:white"],.card [style*="background: white"],.modal [style*="background:#fff"],.modal [style*="background: #fff"],.modal [style*="background:white"],.modal [style*="background: white"]{background:#123a29!important;color:#f2fff7!important;border-color:rgba(141,255,193,.2)!important}
-.text-dark,.text-black,[class*="text-dark"],[class*="text-black"]{color:#dff5e7!important}
-.card :is(table,thead,tbody,tr,td,th),.modal :is(table,thead,tbody,tr,td,th){color:#e9fff1!important;border-color:rgba(141,255,193,.15)!important}
-.nav.sg-topup-bottom-nav{background:rgba(5,22,15,.97)!important}
-button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8dffc1!important;outline-offset:2px}
-@media(max-width:600px){.topbar{border-radius:0 0 16px 16px!important}}
-
-/* Payment UI clarity refresh */
-.pay-method-card{min-height:104px;border-radius:15px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.14);transition:.2s}
-.bkash-card{border:1px solid rgba(226,35,94,.55)!important;background:linear-gradient(145deg,#e2136e,#a90d53)!important}
-.nagad-card{border:1px solid rgba(244,105,28,.6)!important;background:linear-gradient(145deg,#f47b20,#c84b12)!important}
-.pay-brand-mark{width:34px;height:34px;border-radius:11px;background:#fff;color:#d41465;display:grid;place-items:center;font-weight:1000;font-size:23px;font-style:italic;box-shadow:0 3px 10px #0002}
-.nagad-mark{color:#e75c19;font-style:normal}
-.pay-brand-name{font-size:15px;font-weight:950;letter-spacing:.2px}.pay-method-card small{font-size:10px;font-weight:800;opacity:.9}
-.pay-method-card.selected{outline:3px solid rgba(255,255,255,.78);outline-offset:2px;transform:translateY(-2px);filter:saturate(1.15)}
-.payment-rate{padding:11px 13px;margin:0 0 13px;border:1px solid rgba(52,211,153,.3);border-radius:11px;background:rgba(16,185,129,.1);color:#d1fae5;font-size:12px;font-weight:800;line-height:1.65}
-.payment-rate i{margin-right:6px;color:#6ee7b7}
-#payment-package-list .payment-package{min-height:68px;text-align:left;padding:11px;border-radius:12px;background:linear-gradient(145deg,rgba(16,185,129,.16),rgba(16,185,129,.06));border:1px solid rgba(52,211,153,.3);color:#fff;cursor:pointer}
-#payment-package-list .payment-package b{display:block;font-size:16px;color:#fff}#payment-package-list .payment-package span{font-size:11px;color:#a7f3d0;font-weight:800}
-#payment-package-list .payment-package.active{border-color:#34d399;box-shadow:0 0 0 2px rgba(52,211,153,.22)}
-.payment-order-box{margin-top:14px;padding:15px;border:1px solid rgba(16,185,129,.5);border-radius:15px;background:linear-gradient(145deg,#10251e,#10201d);color:#f0fdf4}
-.payment-send-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;font-weight:900;color:#ecfdf5}
-.payment-copy-btn{padding:9px 12px;border-radius:9px;background:#16a34a!important;color:#fff!important;border:1px solid #4ade80!important;font-weight:850;cursor:pointer}
-.payment-number-line{font-size:21px;font-weight:950;letter-spacing:1.2px;color:#fff;margin:12px 0 8px;padding:12px;border-radius:10px;background:#071711;border:1px solid rgba(110,231,183,.28)}
-.payment-howto{font-size:12px;line-height:1.75;color:#dcfce7;background:rgba(255,255,255,.07);padding:11px;border-radius:10px;margin-bottom:10px}
-.payment-order-meta{display:flex;flex-wrap:wrap;gap:8px 15px;font-size:11px;color:#d1fae5;padding:9px 2px}.payment-order-meta b{color:#fff}
-#payment-msg.msg{padding:12px 14px;line-height:1.65;font-size:13px;font-weight:850;border-radius:11px}
-#payment-msg.msg.ok{display:block!important;background:#064e3b!important;border:1px solid #34d399!important;color:#ecfdf5!important}
-#payment-msg.msg.err{display:block!important;background:#7f1d1d!important;border:1px solid #f87171!important;color:#fff!important}
-#payment-msg.msg:not(.ok):not(.err){display:none}
-@media(max-width:420px){#payment-package-list{grid-template-columns:1fr 1fr!important}.payment-number-line{font-size:19px}.payment-order-meta{display:grid;grid-template-columns:1fr 1fr}}
-
-/* === GLOBAL SPACING & PAYMENT LAYOUT REPAIR === */
-.payment-card{display:flex;flex-direction:column;gap:14px!important}
-.payment-card>.card-head{margin:0 0 2px!important}
-.payment-card>.field{margin:0!important;gap:8px!important}
-#payment-method-cards{gap:14px!important;align-items:stretch}
-#payment-package-list{gap:12px!important}
-#payment-package-list .payment-package{min-width:0;min-height:78px;padding:13px!important;line-height:1.45;overflow-wrap:anywhere}
-.payment-rate{margin:0!important;padding:13px 14px!important}
-.payment-order-box{display:flex;flex-direction:column;gap:12px!important;margin-top:4px!important;padding:16px!important}
-.payment-order-box>*{margin:0!important}
-.payment-order-box .payment-number-line{margin:0!important}
-.payment-order-box .payment-howto{margin:0!important}
-.payment-order-box .field{gap:8px!important}
-.payment-order-meta{gap:10px 16px!important}
-.card>.field+.field,.card>.field+.payment-rate,.card>.payment-rate+.field{margin-top:12px!important}
-.card>.card-head+.field{margin-top:12px!important}
-.card{min-width:0}
-.card, .payment-order-box, .payment-rate, .payment-number-line{overflow-wrap:anywhere}
-@media(max-width:600px){
- .shell{width:calc(100% - 28px)!important;padding-top:16px!important}
- .card{padding:16px!important;margin-bottom:14px!important}
- .payment-card{gap:13px!important}
- #payment-method-cards{gap:12px!important}
- #payment-package-list{gap:10px!important}
- .payment-number-line{font-size:clamp(16px,5vw,20px)!important;letter-spacing:.6px!important}
- .payment-order-box{padding:13px!important}
-}
-@media(max-width:360px){
- #payment-method-cards{grid-template-columns:1fr!important}
- #payment-package-list{grid-template-columns:1fr!important}
- .payment-order-meta{grid-template-columns:1fr!important}
-}
-
 </style>
 </head>
 <body>
 
 <div class="topbar">
     <div class="tb-left">
-        <div class="tb-logo"><img src="https://iili.io/oTgpGUu.jpg" alt="SG-TOPUP"></div>
-        <div class="tb-brand">SG-TOPUP</div>
+        <div class="tb-logo"><img src="/assets/logo.png" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
+        <div class="tb-brand">𝗗𝗘𝗩 𝗔𝗕𝗜𝗥<span> 𝗚𝗟𝗢𝗥𝗬</span></div>
         <div class="tb-pill pro-badge" aria-label="PRO badge"><i class="fa-solid fa-crown pro-mark" aria-hidden="true"></i><span>PRO</span></div>
     </div>
     <div class="tb-right">
@@ -800,7 +495,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <div class="card">
             <div class="card-head"><div class="card-ic"><i class="fa-solid fa-bolt"></i></div><div class="card-title">Launch New Guild</div></div>
             <div class="launch-steps" aria-label="Guild launch steps"><div class="launch-step current"><span>01</span><b>Guild details</b></div><i class="step-line"></i><div class="launch-step"><span>02</span><b>Bot setup</b></div><i class="step-line"></i><div class="launch-step"><span>03</span><b>Launch</b></div></div>
-            <div class="launch-caption"><i class="fa-solid fa-sparkles"></i><span>Choose your region, enter the clan ID (enable Auto-Accept in guild), then set your bot count.</span></div>
+            <div class="launch-caption"><i class="fa-solid fa-sparkles"></i><span>Choose your region, enter the clan ID (enable Auto-Accept &amp; Lv.1 in guild), then set your bot count.</span></div>
 
             <div class="form-grid-3">
                 <div class="field"><label><i class="fa-solid fa-earth-asia"></i><span>Region</span></label>
@@ -818,11 +513,16 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
                 <div class="field"><label><i class="fa-solid fa-users"></i><span>Clan ID</span></label>
                     <input id="g-clan" type="text" placeholder="Enter guild ID (e.g. 3101807266)" inputmode="numeric"></div>
                 <div class="field"><label><i class="fa-solid fa-robot"></i><span>Squad Size</span></label>
-                    <input type="text" value="4 Bots (Full Squad)" readonly aria-label="Fixed squad size: four bots"></div>
+                    <select id="g-count">
+                        <option value="1">1 Bot</option>
+                        <option value="2">2 Bots</option>
+                        <option value="3">3 Bots</option>
+                        <option value="4" selected>4 Bots (Full Squad)</option>
+                    </select></div>
             </div>
 
             <div class="launch-footer">
-                <div class="lf-note"><i class="fa-solid fa-shield-halved"></i><span>Isolated 4-bot squads run independently in parallel.</span></div>
+                <div class="lf-note" id="lf-note"><i class="fa-solid fa-shield-halved"></i><span>Isolated squads run independently in parallel. 0 credits charged if launch fails.</span></div>
                 <div class="lf-cost">Cost: <span id="g-cost">4 credits</span></div>
             </div>
 
@@ -869,34 +569,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <div class="card-head"><div class="card-ic"><i class="fa-solid fa-ticket"></i></div>
                 <div class="card-title">Redeem Coupon</div></div>
             <div class="field" style="margin-bottom:12px"><label>Coupon Code</label>
-                <input id="coupon-input" type="text" placeholder="ABIR-XXXXXXXX" style="text-transform:uppercase"></div>
+                <input id="coupon-input" type="text" placeholder="SG TOPUP-XXXXXXXX" style="text-transform:uppercase"></div>
             <button class="launch-btn" onclick="redeemCoupon()">
                 <i class="fa-solid fa-check"></i> Redeem Code</button>
             <div id="redeem-msg" class="msg"></div>
-        </div>
-
-        <div class="card payment-card" style="margin-top:14px">
-            <div class="card-head"><div class="card-ic"><i class="fa-solid fa-wallet"></i></div><div class="card-title">Buy Credits · bKash / Nagad</div></div>
-            <div class="field"><label>Select Payment Method</label>
-                <div id="payment-method-cards" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-                    <button type="button" id="pay-method-bkash" class="pay-method-card bkash-card" onclick="selectPaymentMethod('BKASH')"><span class="pay-brand-mark bkash-mark">b</span><span class="pay-brand-name">bKash</span><small>Send Money</small></button>
-                    <button type="button" id="pay-method-nagad" class="pay-method-card nagad-card" onclick="selectPaymentMethod('NAGAD')"><span class="pay-brand-mark nagad-mark">N</span><span class="pay-brand-name">Nagad</span><small>Send Money</small></button>
-                </div>
-                <select id="payment-method" style="display:none"><option value="BKASH">bKash</option><option value="NAGAD">Nagad</option></select>
-            </div>
-            <div class="payment-rate" id="payment-package-hint"><i class="fa-solid fa-tag"></i> প্যাকেজ ও প্রতি ক্রেডিটের দাম লোড হচ্ছে…</div>
-            <div class="field"><label>Amount (BDT)</label><input id="payment-amount" type="number" min="1" inputmode="numeric" placeholder="Enter amount"></div>
-            <div id="payment-package-list" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0 0 14px"></div>
-            <button class="launch-btn" id="payment-create-btn" onclick="createPaymentOrder()"><i class="fa-solid fa-arrow-right"></i> Continue to Payment</button>
-            <div id="payment-order-box" class="payment-order-box" style="display:none">
-                <div class="payment-send-title"><span><i class="fa-solid fa-paper-plane"></i> Send Money করুন</span><button type="button" class="payment-copy-btn" onclick="copyPaymentNumber()"><i class="fa-solid fa-copy"></i> Copy Number</button></div>
-                <div class="payment-number-line"><span id="payment-number"></span></div>
-                <div class="payment-howto">নির্বাচিত bKash/Nagad অ্যাপ থেকে <b>Send Money</b> করে উপরের নম্বরে ঠিক যত টাকা দেখানো হয়েছে, তত টাকা পাঠান। তারপর TrxID দিন।</div>
-                <div class="payment-order-meta">Order: <b id="payment-order-id"></b><span>Amount: ৳<b id="payment-order-amount"></b></span><span>Credits: <b id="payment-order-credits"></b></span></div>
-                <div class="field"><label>Transaction ID (TrxID)</label><input id="payment-trx-id" type="text" autocomplete="off" placeholder="Enter payment TrxID"></div>
-                <button class="launch-btn" id="payment-verify-btn" onclick="verifyPaymentOrder()"><i class="fa-solid fa-shield-check"></i> Verify Payment & Add Credits</button>
-            </div>
-            <div id="payment-msg" class="msg"></div>
         </div>
     </div>
 
@@ -942,11 +618,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <!-- Bottom nav -->
-<nav class="nav sg-topup-bottom-nav" aria-label="Main navigation">
-    <button class="nav-btn" data-tab="coupons" onclick="switchTab('coupons',this)"><i class="fa-solid fa-wallet"></i><span>Credits</span></button>
-    <button class="nav-btn" data-tab="history" onclick="switchTab('history',this)"><i class="fa-solid fa-clock-rotate-left"></i><span>Activity</span></button>
-    <button class="nav-btn nav-home active" data-tab="home" onclick="switchTab('home',this)"><i class="fa-solid fa-house"></i><span>HOME</span></button>
-       <button class="nav-btn" data-tab="account" onclick="switchTab('account',this)"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+<nav class="nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home',this)"><i class="fa-solid fa-house"></i>Home</button>
+    <button class="nav-btn" data-tab="coupons" onclick="switchTab('coupons',this)"><i class="fa-solid fa-ticket"></i>Coupons</button>
+    <button class="nav-btn" data-tab="history" onclick="switchTab('history',this)"><i class="fa-solid fa-clock-rotate-left"></i>History</button>
+    <button class="nav-btn" data-tab="account" onclick="switchTab('account',this)"><i class="fa-solid fa-user-gear"></i>Account</button>
 </nav>
 
 <!-- Squad Info Modal -->
@@ -957,21 +633,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
         <div id="squad-body"></div>
         <div class="squad-download" id="squad-download" hidden><button class="squad-download-btn" type="button" onclick="downloadSquadInfo()"><i class="fa-solid fa-file-arrow-down"></i> Download Squad Info</button></div>
     </div>
-</div>
-
-
-<!-- Official channel welcome popup -->
-<div class="notice-modal-bg" id="channel-join-bg" style="display:none">
-  <div class="notice-modal" role="dialog" aria-modal="true" aria-labelledby="channel-join-title">
-    <button class="notice-x" type="button" aria-label="Close" onclick="closeChannelPopup()"><i class="fa-solid fa-xmark"></i></button>
-    <div class="notice-check"><i class="fa-brands fa-telegram"></i></div>
-    <div class="notice-title" id="channel-join-title">Join Our Official Channel</div>
-    <div class="notice-msg">SG-TOPUP-এর আপডেট, ঘোষণা ও গুরুত্বপূর্ণ খবর পেতে আমাদের অফিসিয়াল Codex Lab Telegram Channel-এ যুক্ত হন।</div>
-    <div style="display:grid;gap:9px">
-      <a class="notice-btn" href="https://t.me/Codex_Lab" target="_blank" rel="noopener" onclick="closeChannelPopup()" style="display:block;text-align:center;text-decoration:none"> <i class="fa-brands fa-telegram"></i> Join Official Channel</a>
-      <button type="button" class="notice-btn" onclick="closeChannelPopup()" style="background:rgba(255,255,255,.08);color:#eee;border:1px solid rgba(255,255,255,.13)">Maybe Later</button>
-    </div>
-  </div>
 </div>
 
 <!-- Notice Modal -->
@@ -1047,7 +708,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <div class="lm-live-line"><span class="lm-spin-sm" id="lm-spin"></span><span id="lm-live-msg">Live · connecting guest generator…</span></div>
         </div>
         <button class="lm-foot-btn" type="button" id="lm-foot-btn" disabled>Launching...</button>
-        <button class="lm-foot-btn lm-result-btn" type="button" id="lm-result-btn" onclick="openLatestGeneratedSquad()" hidden><i class="fa-solid fa-eye"></i> View &amp; Copy Generated Accounts</button>
     </div>
 </div>
 
@@ -1071,7 +731,7 @@ function toast(msg, type="info"){
     const t = document.createElement("div");
     t.className = "toast " + type; t.innerText = msg;
     w.appendChild(t);
-    setTimeout(()=>{t.style.opacity="0";setTimeout(()=>t.remove(),300)},3600);
+    setTimeout(()=>{t.style.opacity="0";setTimeout(()=>t.remove(),300)},3800);
 }
 
 function _applyGeneratorStatus(gs){
@@ -1092,7 +752,7 @@ function switchTab(name, btn){
     const pg = document.getElementById("page-" + name);
     if(pg) pg.classList.add("active");
     if(name === "history") loadHistory();
-    if(name === "account"){ loadMe(); loadPaymentConfig(); }
+    if(name === "account") loadMe();
 }
 
 async function loadMe(){
@@ -1116,8 +776,19 @@ async function loadMe(){
 }
 
 function updateLaunchButton(){
-    const count = 4;
+    const count = parseInt(document.getElementById("g-count").value, 10) || 1;
     document.getElementById("g-cost").innerText = count + " credit" + (count > 1 ? "s" : "");
+    const noteEl = document.getElementById("lf-note");
+    if(noteEl){
+        if(_proxyCount === 0 && count === 4){
+            noteEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>Direct IP (0 proxies): Garena limits 4th bot (429) without proxies. 0 credits charged if incomplete.</span>';
+        } else if(_proxyCount > 0){
+            noteEl.innerHTML = `<i class="fa-solid fa-shield-halved"></i><span>Proxy rotation active (${_proxyCount} proxies). 0 credits charged if launch fails.</span>`;
+        } else {
+            noteEl.innerHTML = '<i class="fa-solid fa-shield-halved"></i><span>Isolated squads run independently in parallel. 0 credits charged if launch fails.</span>';
+        }
+    }
+
     const btn = document.getElementById("launch-btn");
     const txt = document.getElementById("launch-text");
     if(btn.dataset.loading === "true") return;
@@ -1435,7 +1106,7 @@ function renderClanBundleParts(cid, clanTeams, accs, logs, statsData){
     const clanName = cInfo.clan_name || first.clan_name || ("Guild " + cid);
     const region = String(cInfo.region || first.region || "BD").toUpperCase();
     const lv = Number(cInfo.level || 1);
-    const slogan = cInfo.slogan || "SG-TOPUP Automated Glory Squad";
+    const slogan = cInfo.slogan || "SG TOPUP Automated Glory Squad";
     const membersNum = Number(cInfo.member_count || 0), capacity = Number(cInfo.capacity || 55);
     const captainUid = cInfo.captain_uid ? String(cInfo.captain_uid) : "—";
     const clanTotalGlory = Number(cInfo.total_glory || 0), clanWeeklyGlory = Number(cInfo.weekly_glory || 0), weeklyGained = Number(cInfo.weekly_gained || 0);
@@ -1477,7 +1148,7 @@ function renderClanBundleParts(cid, clanTeams, accs, logs, statsData){
         <div class="clan-hero">
             <div class="ch-pill"><i class="fa-solid fa-star"></i>${activeMatchesSum > 0 ? `${activeMatchesSum} LIVE MATCHES` : `${clanTeams.length} SQUAD${clanTeams.length > 1 ? "S" : ""}`}</div>
             <div class="ch-top"><div class="ch-left">
-                <div class="ch-avatar"><img src="https://iili.io/oTgpGUu.jpg" alt="SG-TOPUP"><span class="lv">LV.${lv}</span></div>
+                <div class="ch-avatar"><img src="/assets/logo.png" alt="SG TOPUP SHOP GUILD GLORY PRO"><span class="lv">LV.${lv}</span></div>
                 <div style="min-width:0">
                     <div class="ch-title">${esc(clanName)}</div>
                     ${slogan ? `<div class="ch-slogan">"${esc(slogan)}"</div>` : ""}
@@ -1551,6 +1222,7 @@ function renderGuildCard(team, accs, logs, statsData){
             gained_glory: Number(b.gained_glory || 0),
             in_guild: Boolean(b.in_guild),
             guild_sync_known: Boolean(b.guild_sync_known),
+            clan_join_msg: String(b.clan_join_msg || ""),
         });
     });
 
@@ -1613,7 +1285,7 @@ function renderGuildCard(team, accs, logs, statsData){
         else if (st.includes("ERR")) { cls = "err"; lbl = "Error"; }
         const gloryTxt = b.in_guild ? `${bg.toLocaleString()} G ✓` : (b.guild_sync_known ? "Not in Guild" : "Pending");
         const gloryCls = b.in_guild ? "bg" : "bg pending";
-        return `<div class="gc-bot-tile" title="UID: ${escAttr(b.uid)} | Guild Glory: ${bg} | Matches Done: ${mp}">
+        return `<div class="gc-bot-tile" title="UID: ${escAttr(b.uid)} | Guild Glory: ${bg} | Matches Done: ${mp}${b.clan_join_msg ? " | Join: " + escAttr(b.clan_join_msg) : ""}">
             <div class="gc-bot-top"><span class="bn">${esc(b.nickname || b.uid)}</span><span class="dotpill ${cls}"><i></i>${esc(lbl)}</span></div>
             <div class="gc-bot-btm"><span>Lv.${lv} · ${mp} done</span><span class="${gloryCls}">${gloryTxt}</span></div>
         </div>`;
@@ -1624,8 +1296,9 @@ function renderGuildCard(team, accs, logs, statsData){
     if (!window._prevSquadGlory) window._prevSquadGlory = {};
     window._prevSquadGlory[sqKey] = displaySquadGlory;
 
+    const joinDiag = bots.find(b => b.clan_join_msg && !b.in_guild)?.clan_join_msg || "";
     const notInGuildWarn = (bots.length > 0 && guildSyncKnown && guildMatchedCount === 0)
-        ? `<div class="guild-warn-banner"><i class="fa-solid fa-triangle-exclamation"></i><span>0/${totalBots} bots in Guild ${esc(clanId)} — enable Auto-Accept &amp; Lv.1 req in game, then Sync!</span></div>`
+        ? `<div class="guild-warn-banner"><i class="fa-solid fa-triangle-exclamation"></i><span>0/${totalBots} bots inside Guild ${esc(clanId)} — enable Auto-Accept &amp; Lv.1 req in game, then Sync!${joinDiag ? " (" + esc(joinDiag.slice(0,48)) + ")" : ""}</span></div>`
         : "";
 
     return `
@@ -1885,8 +1558,8 @@ async function showSquadInfo(groupId, clanId){
                     </div>
                     <div class="squad-bot-row"><div class="k">Account ID</div><div class="v">${esc(b.account_id || "—")}</div><button class="squad-copy" type="button" data-copy="${escAttr(b.account_id || "")}" data-label="Account ID" onclick="copySquadValue(this)"><i class="fa-regular fa-copy"></i></button></div>
                     <div class="squad-bot-row"><div class="k">UID</div><div class="v">${esc(b.auth_uid || "—")}</div><button class="squad-copy" type="button" data-copy="${escAttr(b.auth_uid || "")}" data-label="UID" onclick="copySquadValue(this)"><i class="fa-regular fa-copy"></i></button></div>
-                    <div class="squad-bot-row"><div class="k">Password</div><div class="v squad-secret" data-secret="${escAttr(b.password || "")}" data-visible="0">••••••••</div><button class="squad-copy" type="button" title="Show / hide password" onclick="toggleSquadSecret(this)"><i class="fa-regular fa-eye"></i></button><button class="squad-copy" type="button" data-copy="${escAttr(b.password || "")}" data-label="Password" onclick="copySquadValue(this)"><i class="fa-regular fa-copy"></i></button></div>
-                    <div class="squad-bot-row"><div class="k">JWT Token</div><div class="v font-mono squad-secret" style="font-size:10px;word-break:break-all" data-secret="${escAttr(tok)}" data-visible="0">••••••••••••</div><button class="squad-copy" type="button" title="Show / hide token" onclick="toggleSquadSecret(this)"><i class="fa-regular fa-eye"></i></button><button class="squad-copy" type="button" data-copy="${escAttr(tok)}" data-label="JWT Token" onclick="copySquadValue(this)"><i class="fa-regular fa-copy"></i></button></div>
+                    <div class="squad-bot-row"><div class="k">Password</div><div class="v">${esc(b.password || "—")}</div><button class="squad-copy" type="button" data-copy="${escAttr(b.password || "")}" data-label="Password" onclick="copySquadValue(this)"><i class="fa-regular fa-copy"></i></button></div>
+                    <div class="squad-bot-row"><div class="k">JWT Token</div><div class="v font-mono" style="font-size:10px;word-break:break-all">${esc(tokShort)}</div><button class="squad-copy" type="button" data-copy="${escAttr(tok)}" data-label="JWT Token" onclick="copySquadValue(this)"><i class="fa-regular fa-copy"></i></button></div>
                 </div>`;
             }).join("");
         }
@@ -1895,16 +1568,6 @@ async function showSquadInfo(groupId, clanId){
     }catch(e){ toast("Network error", "error"); }
 }
 
-function toggleSquadSecret(button){
-    const row=button.closest(".squad-bot-row");
-    const value=row&&row.querySelector(".squad-secret");
-    if(!value)return;
-    const visible=value.dataset.visible==="1";
-    value.textContent=visible?"••••••••":(value.dataset.secret||"—");
-    value.dataset.visible=visible?"0":"1";
-    button.innerHTML=visible?'<i class="fa-regular fa-eye"></i>':'<i class="fa-regular fa-eye-slash"></i>';
-    button.title=visible?"Show":"Hide";
-}
 async function copySquadValue(button){
     const value=button.dataset.copy||""; let copied=false;
     try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(value);copied=true;}}catch(_){}
@@ -1920,14 +1583,14 @@ async function copySquadValue(button){
 
 function downloadSquadInfo(){
     if(!currentSquadExport||!currentSquadExport.bots.length){toast("No squad data to download","error");return;}
-    const lines=["SG-TOPUP — SQUAD INFO","Guild ID: "+currentSquadExport.clanId,"",...currentSquadExport.bots.flatMap((bot,index)=>[
+    const lines=["SG TOPUP SHOP GUILD GLORY PRO — SQUAD INFO","Guild ID: "+currentSquadExport.clanId,"",...currentSquadExport.bots.flatMap((bot,index)=>[
         "BOT "+(index+1),"Name: "+bot.nickname,"Level: "+bot.level,"Region: "+bot.region,
         "Account ID: "+bot.account_id,"UID: "+bot.auth_uid,"Password: "+bot.password,"JWT Token: "+bot.token,""
     ])];
     const blob=new Blob([String.fromCharCode(65279)+lines.join(String.fromCharCode(13,10))],{type:"text/plain;charset=utf-8"});
     const url=URL.createObjectURL(blob),link=document.createElement("a");
     const safeId=currentSquadExport.clanId.replace(/[^a-z0-9_-]/gi,"_");
-    link.href=url;link.download="DEV-ABIR-GLORY-Squad-"+(safeId||"info")+".txt";link.style.display="none";
+    link.href=url;link.download="DEV-SG TOPUP-GLORY-Squad-"+(safeId||"info")+".txt";link.style.display="none";
     document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1200);
     toast("Squad info file downloaded","success");
 }
@@ -1940,17 +1603,6 @@ let _launchTimerInt = null;
 let _launchPollInt = null;
 let _launchStartedAt = 0;
 
-async function openLatestGeneratedSquad(){
-    const btn=document.getElementById("lm-result-btn");
-    let clan="";
-    try{clan=localStorage.getItem("bayzid777_latest_generated_clan")||"";}catch(_){}
-    if(!clan){toast("No saved generated group found","error");return;}
-    if(!currentClans.length) await loadBots();
-    const team=currentClans.find(t=>String(t.clan_id||t.guild_id||"")===clan);
-    if(!team){toast("Generated squad is still syncing. Refresh and try again.","info");return;}
-    closeLaunchModal();
-    await showSquadInfo(String(team.group_id||clan),clan);
-}
 function closeLaunchModal(){
     if(_launchTimerInt){ clearInterval(_launchTimerInt); _launchTimerInt = null; }
     if(_launchPollInt){ clearInterval(_launchPollInt); _launchPollInt = null; }
@@ -1982,7 +1634,7 @@ function _renderLaunchProgress(meta, fallbackTotal){
 
 async function launchGroup(){
     const clan = document.getElementById("g-clan").value.trim();
-    const count = 4;
+    const count = parseInt(document.getElementById("g-count").value, 10);
     const region = document.getElementById("g-region").value;
     if(!clan || !/^\d+$/.test(clan)){ toast("Enter a valid numeric Clan ID", "error"); return; }
     if(me.credits < count){ toast("Not enough credits", "error"); return; }
@@ -2008,7 +1660,6 @@ async function launchGroup(){
             return;
         }
 
-        // Open progress modal ONLY after server accepted the launch
         document.getElementById("lm-region").innerText = region;
         document.getElementById("lm-clan").innerText = clan;
         document.getElementById("lm-cost").innerText = count + " credit" + (count > 1 ? "s" : "");
@@ -2032,11 +1683,18 @@ async function launchGroup(){
         toast("Guild launching...", "success");
         me.credits = d.credits_left;
         document.getElementById("credits-value").innerText = d.credits_left;
-        await loadMe();
 
         let finished = false;
         const pollOnce = async () => {
             if(finished) return;
+            if((Date.now() - _launchStartedAt) > 82000){
+                finished = true;
+                document.getElementById("lm-foot-btn").innerText = "Timed out · Credits Restored";
+                toast("Launch timed out — no credits were deducted", "error");
+                await loadMe();
+                setTimeout(closeLaunchModal, 1200);
+                return;
+            }
             try{
                 const pUrl = launchId ? ("/api/progress?launch_id=" + encodeURIComponent(launchId)) : "/api/progress";
                 const pr = await fetch(pUrl);
@@ -2046,10 +1704,10 @@ async function launchGroup(){
                 if(!pd.creating && (Date.now() - _launchStartedAt) > 1000){
                     finished = true;
                     if(meta.error){
-                        document.getElementById("lm-foot-btn").innerText = "Failed · No Credits Deducted";
+                        document.getElementById("lm-foot-btn").innerText = "Failed · 0 Credits Deducted";
                         toast(meta.error, "error");
                         await loadMe();
-                        setTimeout(closeLaunchModal, 1400);
+                        setTimeout(closeLaunchModal, 1600);
                     } else {
                         document.getElementById("lm-s1").className = "lm-st done";
                         document.getElementById("lm-s2").className = "lm-st done";
@@ -2057,15 +1715,12 @@ async function launchGroup(){
                         document.getElementById("lm-l2").className = "lm-line done";
                         document.getElementById("lm-bar-fill").style.width = "100%";
                         document.getElementById("lm-foot-btn").innerText = "Group Ready ✓";
-                        const resultBtn = document.getElementById("lm-result-btn");
-                        if(resultBtn) resultBtn.hidden = false;
-                        try{ localStorage.setItem("bayzid777_latest_generated_clan", String(clan)); }catch(_){} 
                         if(Number(meta.refunded || 0) > 0){
                             toast(`Partial launch: ${meta.refunded} unused credit(s) refunded`, "info");
                         }
                         await loadMe();
                         loadBots();
-                        // Keep the completed result available until the user closes it.
+                        setTimeout(closeLaunchModal, 1000);
                     }
                 }
             }catch(_){}
@@ -2077,104 +1732,6 @@ async function launchGroup(){
         toast("Network error", "error");
         closeLaunchModal();
     }
-}
-
-let currentPaymentOrder=null;
-let paymentConfigCache=null;
-function selectPaymentMethod(method){
-    const value=method==="NAGAD"?"NAGAD":"BKASH";
-    const select=document.getElementById("payment-method");if(select)select.value=value;
-    const b=document.getElementById("pay-method-bkash"),n=document.getElementById("pay-method-nagad");
-    if(b)b.classList.toggle("selected",value==="BKASH");
-    if(n)n.classList.toggle("selected",value==="NAGAD");
-}
-async function copyPaymentNumber(){
-    const number=(document.getElementById("payment-number").innerText||"").trim();if(!number)return;
-    try{await navigator.clipboard.writeText(number);toast("Payment number copied","success");}
-    catch(e){const el=document.createElement("textarea");el.value=number;document.body.appendChild(el);el.select();document.execCommand("copy");el.remove();toast("Payment number copied","success");}
-}
-function renderUserPaymentPackages(packages){
-    const box=document.getElementById("payment-package-list");if(!box)return;
-    if(!Array.isArray(packages)||!packages.length){box.innerHTML='<div style="grid-column:1/-1;padding:12px;border:1px dashed rgba(255,255,255,.25);border-radius:10px;color:#e5e7eb;font-size:12px;text-align:center">No custom package yet. Enter amount manually using the price per credit.</div>';return;}
-    box.innerHTML=packages.map(p=>'<button type="button" class="payment-package" data-amount="'+Number(p.amount)+'" onclick="choosePaymentPackage('+Number(p.amount)+')"><b>৳'+Number(p.amount)+'</b><span>Get '+Number(p.credits)+' Credits</span></button>').join("");
-}
-function choosePaymentPackage(amount){
-    const input=document.getElementById("payment-amount");if(input)input.value=amount;
-    document.querySelectorAll("#payment-package-list .payment-package").forEach(el=>el.classList.toggle("active",Number(el.dataset.amount)===Number(amount)));
-}
-let paymentConfigLoading=false;
-async function loadPaymentConfig(){
-    const hint=document.getElementById("payment-package-hint");
-    if(!hint||paymentConfigLoading)return;
-    paymentConfigLoading=true;
-    hint.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> পেমেন্ট প্যাকেজ লোড হচ্ছে…';
-    const btn=document.getElementById("payment-create-btn");
-    try{
-        const controller=new AbortController();
-        const timeout=setTimeout(()=>controller.abort(),12000);
-        let r;
-        try{r=await fetch("/api/user/payment/config",{method:"GET",credentials:"same-origin",cache:"no-store",headers:{"Accept":"application/json"},signal:controller.signal});}
-        finally{clearTimeout(timeout);}
-        const raw=await r.text();
-        let d={};try{d=JSON.parse(raw);}catch(_){throw new Error("Payment settings API returned invalid response (HTTP "+r.status+")");}
-        if(!r.ok||!d.ok){
-            const msg=d.error||("Payment settings request failed (HTTP "+r.status+")");
-            hint.innerHTML='<i class="fa-solid fa-circle-exclamation"></i> '+msg+' <button type="button" onclick="loadPaymentConfig()" style="margin-left:8px;padding:5px 9px;border-radius:7px;border:1px solid #6ee7b7;background:#064e3b;color:#fff">Retry</button>';
-            renderUserPaymentPackages(d.packages||[]);
-            if(btn)btn.disabled=true;return;
-        }
-        paymentConfigCache=d;
-        const price=Number(d.credit_price||0);
-        hint.innerHTML='<i class="fa-solid fa-tag"></i> প্রতি ১ ক্রেডিটের দাম: <b>৳'+price+'</b> · নিচের প্যাকেজ বেছে নিন অথবা নিজে Amount লিখুন।';
-        renderUserPaymentPackages(d.packages||[]);
-        selectPaymentMethod("BKASH");
-        if(btn)btn.disabled=!d.enabled;
-        if(!d.enabled)hint.innerHTML+='<div style="margin-top:5px;color:#fecaca">Admin প্যানেলে Brand API Key, পেমেন্ট নম্বর এবং Payment Enabled চালু আছে কি না দেখুন।</div>';
-    }catch(e){
-        const message=e&&e.name==="AbortError"?"সার্ভার থেকে ১২ সেকেন্ডেও উত্তর আসেনি।":"পেমেন্ট সেটিংস লোড করা যায়নি: "+(e.message||"Network error");
-        hint.innerHTML='<i class="fa-solid fa-triangle-exclamation"></i> '+message+' <button type="button" onclick="loadPaymentConfig()" style="margin-left:8px;padding:5px 9px;border-radius:7px;border:1px solid #6ee7b7;background:#064e3b;color:#fff">আবার চেষ্টা</button>';
-        renderUserPaymentPackages([]);
-        if(btn)btn.disabled=true;
-    }finally{paymentConfigLoading=false;}
-}
-async function createPaymentOrder(){
-    const msg=document.getElementById("payment-msg");msg.className="msg";
-    const amount=Number(document.getElementById("payment-amount").value||0);
-    const method=document.getElementById("payment-method").value;
-    if(!amount||amount<1){msg.className="msg err";msg.innerText="Enter a valid amount.";return;}
-    try{
-        const r=await fetch("/api/user/payment/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({amount,method_code:method})});
-        const d=await r.json();
-        if(!d.ok){msg.className="msg err";msg.innerText=d.error||"Could not create order";return;}
-        currentPaymentOrder=d.order;
-        document.getElementById("payment-number").innerText=d.payment_number;
-        document.getElementById("payment-order-id").innerText=d.order.order_id;
-        document.getElementById("payment-order-amount").innerText=d.order.amount;
-        document.getElementById("payment-order-credits").innerText=d.order.credits;
-        document.getElementById("payment-order-box").style.display="block";
-        msg.className="msg ok";msg.innerText="Send the exact amount to the number above, then submit your TrxID.";
-    }catch(e){msg.className="msg err";msg.innerText="Network error";}
-}
-async function verifyPaymentOrder(){
-    const msg=document.getElementById("payment-msg");msg.className="msg";
-    const trx=document.getElementById("payment-trx-id").value.trim();
-    if(!currentPaymentOrder){msg.className="msg err";msg.innerText="Create a payment order first.";return;}
-    if(trx.length<6){msg.className="msg err";msg.innerText="Enter a valid TrxID.";return;}
-    const btn=document.getElementById("payment-verify-btn");btn.disabled=true;
-    try{
-        const r=await fetch("/api/user/payment/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({order_id:currentPaymentOrder.order_id,trx_id:trx})});
-        const d=await r.json();
-        if(d.ok){
-            msg.className="msg ok";msg.innerText="Payment verified! +"+d.credits_added+" credits. New balance: "+d.new_balance;
-            me.credits=d.new_balance;
-            const a=document.getElementById("credits-value"),b=document.getElementById("acc-credits");
-            if(a)a.innerText=d.new_balance;if(b)b.innerText=d.new_balance;
-            document.getElementById("payment-order-box").style.display="none";
-            document.getElementById("payment-amount").value="";document.getElementById("payment-trx-id").value="";
-            currentPaymentOrder=null;updateLaunchButton();toast("Credits added successfully","success");
-        }else{msg.className="msg err";msg.innerText=d.error||"Payment could not be verified";}
-    }catch(e){msg.className="msg err";msg.innerText="Network error";}
-    finally{btn.disabled=false;}
 }
 
 async function redeemCoupon(){
@@ -2216,7 +1773,6 @@ async function loadHistory(){
     }catch(e){}
 }
 
-
 async function changePassword(){
     const o = document.getElementById("pw-old").value, n = document.getElementById("pw-new").value, c = document.getElementById("pw-confirm").value;
     const msg = document.getElementById("pw-msg");
@@ -2243,32 +1799,27 @@ document.addEventListener("click", e => {
     if(!e.target.closest("#avatar-menu") && !e.target.closest("#tb-avatar")) m.classList.remove("active");
 });
 
-function openBuyCredits(){ window.open("https://t.me/Bayzid_Dev_Pr", "_blank"); }
-function contactTelegram(){ window.open("https://t.me/Bayzid_Dev_Pr", "_blank"); closeNotice(); }
-let activeNoticeId = "";
+function openBuyCredits(){ window.open("https://t.me/JIHADSG TOPUP", "_blank"); }
+function contactTelegram(){ window.open("https://t.me/JIHADSG TOPUP", "_blank"); closeNotice(); }
 function closeNotice(){
-    if(activeNoticeId){
-        dismissedNotices.add(activeNoticeId);
-        try{ localStorage.setItem("bayzid777_dismissed_notice_ids", JSON.stringify([...dismissedNotices])); }catch(e){}
-    }
+    const t = document.getElementById("notice-title").innerText;
+    dismissedNotices.add(t);
+    try{ localStorage.setItem("shappno_notices", JSON.stringify([...dismissedNotices])); }catch(e){}
     const nb = document.getElementById("notice-bg");
     nb.classList.remove("active"); nb.style.display = "none";
-    activeNoticeId = "";
 }
 async function checkNotices(){
-    try{ const stored = localStorage.getItem("bayzid777_dismissed_notice_ids"); if(stored) dismissedNotices = new Set(JSON.parse(stored)); }catch(e){}
+    try{ const stored = localStorage.getItem("shappno_notices"); if(stored) dismissedNotices = new Set(JSON.parse(stored)); }catch(e){}
     try{
-        const r = await fetch("/api/notices", {cache:"no-store"});
-        const d = await r.json();
-        if(!d.ok || !Array.isArray(d.notices) || d.notices.length === 0) return;
-        const n = d.notices.find(x => !dismissedNotices.has(String(x.id || "")));
+        const r = await fetch("/api/notices"); const d = await r.json();
+        if(!d.ok || !d.notices || d.notices.length === 0) return;
+        const n = d.notices.find(x => !dismissedNotices.has(x.title));
         if(!n) return;
-        activeNoticeId = String(n.id || "");
-        document.getElementById("notice-title").innerText = n.title || "Important Update";
-        document.getElementById("notice-msg").innerText = n.message || "";
+        document.getElementById("notice-title").innerText = n.title;
+        document.getElementById("notice-msg").innerText = n.message;
         const nb = document.getElementById("notice-bg");
         nb.style.display = "flex"; nb.classList.add("active");
-    }catch(e){ console.warn("Notice popup could not load", e); }
+    }catch(e){}
 }
 
 function manualRefresh(){ loadBots(); loadMe(); toast("Refreshed", "info"); }
@@ -2278,7 +1829,7 @@ async function logout(){
     location.href = wasAdmin ? "/admin-panel" : "/";
 }
 
-// Squad size is fixed to four bots; no partial-squad selector is available.
+document.getElementById("g-count").addEventListener("change", updateLaunchButton);
 
 setInterval(()=>{
     if(document.visibilityState !== "visible") return;
@@ -2301,35 +1852,11 @@ setInterval(()=>{
     const home = document.getElementById("page-home");
     if(home && !home.classList.contains("active")) return;
     loadBots();
-}, 8000);
-setInterval(()=>{ if(document.visibilityState === "visible") loadMe(); }, 45000);
+}, 3000);
+setInterval(()=>{ if(document.visibilityState === "visible") loadMe(); }, 25000);
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState === "visible") loadBots(); });
 
-function closeChannelPopup(){
-    const el = document.getElementById("channel-join-bg");
-    if(el){ el.classList.remove("active"); el.style.display = "none"; }
-    try{ sessionStorage.setItem("bayzid777_channel_prompted","1"); }catch(e){}
-}
-function showChannelPopup(){
-    try{ if(sessionStorage.getItem("bayzid777_channel_prompted")==="1") return; }catch(e){}
-    const el = document.getElementById("channel-join-bg");
-    if(el){ el.style.display="flex"; el.classList.add("active"); }
-}
-loadMe().then(()=>{
-    loadBots();
-    // Fetch payment settings on initial page load too; don't rely only on tab navigation.
-    loadPaymentConfig();
-    // Run popups after the dashboard has painted; admin notices take priority.
-    setTimeout(async ()=>{
-        await checkNotices();
-        const notice = document.getElementById("notice-bg");
-        if(!notice || !notice.classList.contains("active")) showChannelPopup();
-    }, 650);
-});
-</script>
-
-<script>
-(function(){const tab=new URLSearchParams(location.search).get('tab');if(!tab)return;const allowed=['coupons','history','account','home'];if(!allowed.includes(tab))return;const btn=document.querySelector('.nav-btn[data-tab="'+tab+'"]');if(typeof switchTab==='function')switchTab(tab,btn);})();
+loadMe().then(()=>{ loadBots(); checkNotices(); });
 </script>
 </body>
 </html>
