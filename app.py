@@ -4764,7 +4764,7 @@ def create_web_app() -> aiohttp.web.Application:
     app = aiohttp.web.Application()
     app.on_cleanup.append(_cleanup_network_clients)
 
-    app.router.add_get("/", serve_index)
+    app.router.add_get("/", serve_login)
     app.router.add_get("/login", serve_login)
     app.router.add_get("/dashboard", serve_dashboard)
     app.router.add_get("/index", serve_index)
