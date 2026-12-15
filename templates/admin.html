@@ -918,7 +918,7 @@ async function loadPaymentSettings(){
         paymentPackagesDraft=Array.isArray(d.payment_packages)?d.payment_packages.map(x=>({amount:Number(x.amount),credits:Number(x.credits)})):[];
         renderPaymentPackages();
         const key=document.getElementById("pay-brand-key");
-        if(key)key.placeholder=d.has_payment_gateway_key?"Gateway key saved (enter new key to replace)":"Brand Gateway key not configured";
+        if(key)key.placeholder=d.has_brand_api_key?"Gateway key saved (enter new key to replace)":"Brand Gateway key not configured";
     }catch(e){}
 }
 ["pay-brand-key","pay-bkash","pay-nagad","pay-unit-price","pay-enabled","pay-package-amount","pay-package-credits"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("focus",()=>{paymentSettingsDirty=true;});el.addEventListener("input",()=>{paymentSettingsDirty=true;});}});
