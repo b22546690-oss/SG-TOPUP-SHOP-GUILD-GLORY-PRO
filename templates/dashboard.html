@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BAYZID 777 — Panel</title>
+<title>SG-TOPUP — Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -767,7 +767,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="topbar">
     <div class="tb-left">
         <div class="tb-logo"><img src="https://iili.io/oTgpGUu.jpg" alt="BAYZID 777"></div>
-        <div class="tb-brand">BAYZID<span> 𝗚𝗟𝗢𝗥𝗬</span></div>
+        <div class="tb-brand">SG-TOPUP</div>
         <div class="tb-pill pro-badge" aria-label="PRO badge"><i class="fa-solid fa-crown pro-mark" aria-hidden="true"></i><span>PRO</span></div>
     </div>
     <div class="tb-right">
@@ -780,7 +780,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <div style="padding:8px 14px;font-size:10px;color:#9ca396;text-transform:uppercase;letter-spacing:1px;font-weight:800" id="avatar-uname">@user</div>
     <button id="menu-admin-btn" style="display:none" onclick="location.href='/admin-panel'"><i class="fa-solid fa-shield-halved"></i>Admin Panel</button>
     <button onclick="switchTab('account', document.querySelector('[data-tab=&quot;account&quot;]')); closeAvatarMenu();"><i class="fa-solid fa-gear"></i>Account Settings</button>
-    <button onclick="closeAvatarMenu(); location.href='/api-docs';"><i class="fa-solid fa-code"></i>API Integration</button>
     <button class="danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
 </div>
 
@@ -926,48 +925,6 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             </div>
         </div>
 
-        <div class="card" id="user-api-card">
-            <div class="card-head"><div class="card-ic"><i class="fa-solid fa-code"></i></div>
-                <div class="card-title">Personal API</div></div>
-            <p class="tx-time" style="font-size:11px;line-height:1.7;margin-bottom:13px">Connect your own BAYZID 777 account to your website, application or Telegram bot. Your API key only controls resources assigned to your profile.</p>
-            <div class="tx-row"><div class="tx-info"><div class="tx-title">API Status</div><div class="tx-time" id="user-api-status">Checking…</div></div><span class="profile-tag" id="user-api-prefix">NOT CREATED</span></div>
-            <div class="field"><label>API Base URL</label><input id="user-api-base" readonly value="Loading…"></div>
-            <div class="field"><label>Your API Key</label><input id="user-api-key" type="password" autocomplete="off" placeholder="Create a key to activate your API"></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-                <button class="launch-btn" style="flex:1" id="user-api-create" onclick="createUserApiKey()"><i class="fa-solid fa-key"></i> Generate API Key</button>
-                <button class="launch-btn" style="flex:1;background:rgba(248,113,113,.13);color:#fca5a5;border:1px solid rgba(248,113,113,.3)" onclick="revokeUserApiKey()"><i class="fa-solid fa-ban"></i> Revoke</button>
-            </div>
-            <div id="user-api-msg" class="msg"></div>
-            <div class="tx-time" style="margin-top:12px">For security, the full key is shown only once after generation. Copy and store it safely. Regenerating replaces your previous key.</div>
-        </div>
-        <div class="card" id="user-api-docs">
-            <div class="card-head"><div class="card-ic"><i class="fa-solid fa-book-open"></i></div><div class="card-title">API Documentation</div></div>
-            <div class="tx-time" style="font-size:11px;line-height:1.7;margin-bottom:10px">Authentication: send your personal key using <b>X-API-Key</b> or <b>Authorization: Bearer</b>. Never put the key in frontend JavaScript or public repositories; call the API from your server.</div>
-            <div class="squad-bot-row"><span class="k">GET</span><span class="v">/me</span><span class="profile-tag">PROFILE</span></div>
-            <div class="squad-bot-row"><span class="k">GET</span><span class="v">/accounts</span><span class="profile-tag">LIST</span></div>
-            <div class="squad-bot-row"><span class="k">GET</span><span class="v">/teams</span><span class="profile-tag">LIST</span></div>
-            <div class="squad-bot-row"><span class="k">POST</span><span class="v">/accounts/{uid}/pause</span><span class="profile-tag">ACTION</span></div>
-            <div class="squad-bot-row"><span class="k">POST</span><span class="v">/accounts/{uid}/resume</span><span class="profile-tag">ACTION</span></div>
-            <div class="squad-bot-row"><span class="k">POST</span><span class="v">/guild/launch</span><span class="profile-tag">LAUNCH</span></div>
-            <h4 style="margin:15px 0 7px;color:#e2c06d">PHP Example</h4>
-            <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#080908;border:1px solid var(--line);padding:12px;border-radius:10px;color:#d8e1c2;font:10px/1.7 JetBrains Mono,monospace">$ch = curl_init("https://YOUR-SITE/public-api/v1/me");
-curl_setopt_array($ch, [
-  CURLOPT_RETURNTRANSFER =&gt; true,
-  CURLOPT_HTTPHEADER =&gt; ["X-API-Key: YOUR_PERSONAL_API_KEY"]
-]);
-echo curl_exec($ch);
-curl_close($ch);</pre>
-            <h4 style="margin:15px 0 7px;color:#e2c06d">Launch a Guild (PHP)</h4>
-            <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#080908;border:1px solid var(--line);padding:12px;border-radius:10px;color:#d8e1c2;font:10px/1.7 JetBrains Mono,monospace">$ch = curl_init("https://YOUR-SITE/public-api/v1/guild/launch");
-curl_setopt_array($ch, [
-  CURLOPT_POST =&gt; true,
-  CURLOPT_RETURNTRANSFER =&gt; true,
-  CURLOPT_HTTPHEADER =&gt; ["X-API-Key: YOUR_PERSONAL_API_KEY", "Content-Type: application/json"],
-  CURLOPT_POSTFIELDS =&gt; json_encode(["clan_id" =&gt; "123456", "region" =&gt; "BD", "count" =&gt; 2])
-]);
-echo curl_exec($ch);
-curl_close($ch);</pre>
-        </div>
         <div class="card">
             <div class="card-head"><div class="card-ic"><i class="fa-solid fa-lock"></i></div>
                 <div class="card-title">Change Password</div></div>
@@ -989,8 +946,7 @@ curl_close($ch);</pre>
     <button class="nav-btn" data-tab="coupons" onclick="switchTab('coupons',this)"><i class="fa-solid fa-wallet"></i><span>Credits</span></button>
     <button class="nav-btn" data-tab="history" onclick="switchTab('history',this)"><i class="fa-solid fa-clock-rotate-left"></i><span>Activity</span></button>
     <button class="nav-btn nav-home active" data-tab="home" onclick="switchTab('home',this)"><i class="fa-solid fa-house"></i><span>HOME</span></button>
-    <button class="nav-btn" onclick="location.href='/api-docs'"><i class="fa-solid fa-code"></i><span>API</span></button>
-    <button class="nav-btn" data-tab="account" onclick="switchTab('account',this)"><i class="fa-solid fa-user"></i><span>Profile</span></button>
+       <button class="nav-btn" data-tab="account" onclick="switchTab('account',this)"><i class="fa-solid fa-user"></i><span>Profile</span></button>
 </nav>
 
 <!-- Squad Info Modal -->
@@ -1136,7 +1092,7 @@ function switchTab(name, btn){
     const pg = document.getElementById("page-" + name);
     if(pg) pg.classList.add("active");
     if(name === "history") loadHistory();
-    if(name === "account"){ loadMe(); loadUserApiInfo(); loadPaymentConfig(); }
+    if(name === "account"){ loadMe(); loadPaymentConfig(); }
 }
 
 async function loadMe(){
@@ -2261,41 +2217,6 @@ async function loadHistory(){
 }
 
 
-async function loadUserApiInfo(){
-    const base=document.getElementById("user-api-base");
-    const status=document.getElementById("user-api-status");
-    if(!base||!status)return;
-    base.value=location.origin+"/public-api/v1";
-    try{
-        const r=await fetch("/api/user/api-key");const d=await r.json();
-        if(!d.ok){status.textContent=d.error||"Unavailable";return;}
-        status.textContent=d.enabled?"Active — ready to use":"Not generated";
-        document.getElementById("user-api-prefix").textContent=d.enabled?d.prefix+"…":"NOT CREATED";
-        document.getElementById("user-api-create").innerHTML=d.enabled?'<i class="fa-solid fa-rotate"></i> Regenerate Key':'<i class="fa-solid fa-key"></i> Generate API Key';
-    }catch(e){status.textContent="Could not load API status";}
-}
-async function createUserApiKey(){
-    if(!confirm("Generate a personal API key? Any previous key will stop working."))return;
-    try{
-        const r=await fetch("/api/user/api-key/create",{method:"POST"});const d=await r.json();
-        if(!d.ok)throw new Error(d.error||"Could not create API key");
-        const input=document.getElementById("user-api-key");input.type="text";input.value=d.api_key;
-        const msg=document.getElementById("user-api-msg");msg.className="msg ok";msg.textContent="API key created. Copy it now — it will not be shown again.";
-        await loadUserApiInfo();
-        try{await navigator.clipboard.writeText(d.api_key);toast("API key copied","success");}catch(e){toast("API key created — copy it manually","info");}
-    }catch(e){const m=document.getElementById("user-api-msg");m.className="msg err";m.textContent=e.message;}
-}
-async function revokeUserApiKey(){
-    if(!confirm("Revoke your API key? All external websites and bots using it will lose access."))return;
-    try{
-        const r=await fetch("/api/user/api-key/revoke",{method:"POST"});const d=await r.json();
-        if(!d.ok)throw new Error(d.error||"Could not revoke API key");
-        document.getElementById("user-api-key").value="";document.getElementById("user-api-key").type="password";
-        const m=document.getElementById("user-api-msg");m.className="msg ok";m.textContent="Your API key has been revoked.";
-        await loadUserApiInfo();
-    }catch(e){const m=document.getElementById("user-api-msg");m.className="msg err";m.textContent=e.message;}
-}
-
 async function changePassword(){
     const o = document.getElementById("pw-old").value, n = document.getElementById("pw-new").value, c = document.getElementById("pw-confirm").value;
     const msg = document.getElementById("pw-msg");
@@ -2396,7 +2317,6 @@ function showChannelPopup(){
 }
 loadMe().then(()=>{
     loadBots();
-    loadUserApiInfo();
     // Fetch payment settings on initial page load too; don't rely only on tab navigation.
     loadPaymentConfig();
     // Run popups after the dashboard has painted; admin notices take priority.
