@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BAYZID 777 — Admin &amp; Owner Panel</title>
+<title>SG-TOPUP — Admin &amp; Owner Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -445,7 +445,7 @@ button.adm-chip-btn.danger{background:#fee2e2!important;color:#b91c1c!important;
         <div class="card" id="payments">
             <div class="card-head"><div class="card-ic"><i class="fa-solid fa-wallet"></i></div><div class="card-title">Payment Gateway & Credit Pricing</div></div>
             <div class="card-body">
-                <div class="info"><i class="fa-solid fa-shield-halved"></i><div>Brand API Key is stored server-side and never shown to users. Leave the key blank to keep the saved key.</div></div>
+                <div class="info"><i class="fa-solid fa-shield-halved"></i><div>Payment Gateway Key is stored server-side and never shown to users. Leave the key blank to keep the saved key.</div></div>
                 <div class="field"><label>Brand API Key</label><input id="pay-brand-key" type="text" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" data-1p-ignore="true" placeholder="Enter / replace Brand API Key"></div>
                 <div class="eng-grid">
                     <div class="field"><label>bKash Payment Number</label><input id="pay-bkash" type="text" placeholder="01XXXXXXXXX"></div>
@@ -918,7 +918,7 @@ async function loadPaymentSettings(){
         paymentPackagesDraft=Array.isArray(d.payment_packages)?d.payment_packages.map(x=>({amount:Number(x.amount),credits:Number(x.credits)})):[];
         renderPaymentPackages();
         const key=document.getElementById("pay-brand-key");
-        if(key)key.placeholder=d.has_brand_api_key?"API Key saved (enter new key to replace)":"Brand API Key not configured";
+        if(key)key.placeholder=d.has_payment_gateway_key?"Gateway key saved (enter new key to replace)":"Brand Gateway key not configured";
     }catch(e){}
 }
 ["pay-brand-key","pay-bkash","pay-nagad","pay-unit-price","pay-enabled","pay-package-amount","pay-package-credits"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("focus",()=>{paymentSettingsDirty=true;});el.addEventListener("input",()=>{paymentSettingsDirty=true;});}});
