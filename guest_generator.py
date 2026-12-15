@@ -110,7 +110,7 @@ class Config:
 
     BRAND = "Developer Abir"
     PASSWORD_PREFIX = "ABIR"
-    NICK_PREFIX = "ᴀʙɪʀ"
+    NICK_PREFIX = "SG-TOPUP"
 
 
 REGIONAL_IPS = {
@@ -567,10 +567,10 @@ SUPERSCRIPT_DIGITS = "⁰¹²³⁴⁵⁶⁷⁸⁹"
 
 def normalize_name_prefix(prefix: Optional[str]) -> str:
     cleaned = str(prefix or "").replace(" ", "").strip()[:8]
-    return cleaned if cleaned else "ᴀʙɪʀ"
+    return cleaned if cleaned else "SG-TOPUP"
 
 
-def generate_random_name(prefix: str = "ᴀʙɪʀ") -> str:
+def generate_random_name(prefix: str = "SG-TOPUP") -> str:
     base = normalize_name_prefix(prefix)
     suffix = "".join(random.choices(SUPERSCRIPT_DIGITS, k=5))
     return f"{base}{suffix}"
@@ -1317,7 +1317,7 @@ class AccountGenerator:
     def create_one(
         cls,
         region: str = "BD",
-        prefix: str = "ᴀʙɪʀ",
+        prefix: str = "SG-TOPUP",
         session: Optional[requests.Session] = None,
         custom_password: Optional[str] = None,
         output_filename: Optional[str] = None,
