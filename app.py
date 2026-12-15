@@ -3303,22 +3303,17 @@ async def api_register(request):
         return aiohttp.web.json_response({'ok': False, 'error': 'Invalid request body'}, status=400)
     u = str(body.get('username', '')).strip().lower()
     p = str(body.get('password', '')).strip()
-    device_id = _read_device_id(body)
+    # User registration does not require device fingerprinting or device verification.
     if not u or len(p) < 4:
-        return aiohttp.web.json_response({'ok': False, 'error': 'Invalid username or password'})
-    if not device_id:
-        return aiohttp.web.json_response({'ok': False, 'error': 'ডিভাইস শনাক্ত করা যায়নি। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।'}, status=400)
+        return aiohttp.web.json_response({'ok': False, 'error': 'Username and password (minimum 4 characters) are required'})
     if u in ('admin', 'owner', '__admin__', '__owner__'):
         return aiohttp.web.json_response({'ok': False, 'error': 'Reserved username'})
-    device_hash = _device_fingerprint_hash(device_id)
     with _DATA_LOCK:
         users = load_users()
         if u in users:
             return aiohttp.web.json_response({'ok': False, 'error': 'Username already exists'})
-        if any(isinstance(rec, dict) and not rec.get('is_admin') and rec.get('device_hash') == device_hash for rec in users.values()):
-            return aiohttp.web.json_response({'ok': False, 'error': 'এই ডিভাইস থেকে ইতিমধ্যে একটি অ্যাকাউন্ট খোলা হয়েছে। পুরোনো অ্যাকাউন্টে লগইন করুন।'}, status=409)
         signup_credits = get_signup_credits()
-        users[u] = {'password': _hash_password(p), 'is_admin': False, 'credits': signup_credits, 'guilds': [], 'device_hash': device_hash, 'created': time.time()}
+        users[u] = {'password': _hash_password(p), 'is_admin': False, 'credits': signup_credits, 'guilds': [], 'created': time.time()}
         save_users(users)
     return aiohttp.web.json_response({'ok': True, 'credits': signup_credits})
 
