@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SG TOPUP SHOP GUILD GLORY PRO — Admin &amp; Owner Panel</title>
+<title>𝗦𝗚 𝗧𝗢𝗣𝗨𝗣 — Admin &amp; Owner Panel</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -109,6 +109,7 @@ button.adm-chip-btn.active{background:linear-gradient(135deg,#ebd086,#cba040);co
 .owner-card .card-head{border-bottom-color:rgba(52,211,153,.18)}
 .owner-card .card-ic{background:rgba(52,211,153,.14);color:#6ee7b7}
 .owner-pill{margin-left:auto;font:800 9.5px JetBrains Mono,monospace;padding:3px 9px;border-radius:999px;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.35);color:#6ee7b7;letter-spacing:.7px}
+.warn-pill{margin-left:auto;font:800 9.5px JetBrains Mono,monospace;padding:3px 9px;border-radius:999px;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.35);color:#fcd34d;letter-spacing:.6px}
 .preset-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 button.preset-chip{height:30px;padding:0 11px;border-radius:8px;font:700 11px JetBrains Mono,monospace;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#d8cfbc;box-shadow:none;cursor:pointer}
 button.preset-chip:hover{border-color:rgba(52,211,153,.5);color:#6ee7b7}
@@ -127,6 +128,7 @@ button.preset-chip:hover{border-color:rgba(52,211,153,.5);color:#6ee7b7}
 .field input,.field textarea{width:100%;min-height:43px;padding:12px 14px;border-radius:11px;border:1px solid rgba(216,207,188,.22);background:rgba(17,18,13,.82);color:#fffbf4;font-size:13px;outline:none;font-family:Inter,sans-serif}
 .field input:focus,.field textarea:focus{border-color:#d8cfbc;box-shadow:0 0 0 3px rgba(216,207,188,.12)}
 .field textarea{resize:vertical;min-height:96px}
+.field textarea.mono{font-family:'JetBrains Mono',monospace;font-size:11.5px;min-height:112px}
 .eng-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 
 .info{padding:10px 12px;border-radius:11px;background:rgba(86,84,73,.22);border:1px solid rgba(216,207,188,.2);color:#ded9cb;font-size:11px;line-height:1.6;margin-bottom:12px;display:flex;gap:8px}
@@ -177,7 +179,7 @@ button.adm-sm.danger{background:rgba(248,113,113,.1);border-color:rgba(248,113,1
 @media(min-width:761px){
   .shell{display:grid;grid-template-columns:190px minmax(0,1fr);column-gap:22px;align-items:start}
   .topbar,.admin-intro{grid-column:1/-1}
-  .admin-nav{grid-column:1;grid-row:3 / span 8;align-self:start;top:100px;display:flex;flex-direction:column;overflow:visible;margin:0;padding:10px;border-radius:16px}
+  .admin-nav{grid-column:1;grid-row:3 / span 7;align-self:start;top:100px;display:flex;flex-direction:column;overflow:visible;margin:0;padding:10px;border-radius:16px}
   .admin-nav a{padding:11px 12px;border-radius:10px}
   .adm-bulk-bar,.stat-strip,.owner-card,.grid#tools,.section-card{grid-column:2}
   .stat-strip{margin-bottom:16px}.admin-intro{margin:18px 2px 14px}
@@ -206,118 +208,6 @@ button.adm-sm.danger{background:rgba(248,113,113,.1);border-color:rgba(248,113,1
 /* Emblem Fix & Size Lock */
 img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important;padding:0!important;margin:0!important;transform:none!important;background:#0c0d0a!important}
 .tb-ic,.lg-ic{flex:0 0 auto!important;aspect-ratio:1/1!important;box-sizing:border-box!important;overflow:hidden!important}
-
-/* SG-TOPUP admin panel mobile layout */
-@media(max-width:760px){
-  .shell{display:block;width:100%;padding:12px 10px calc(28px + env(safe-area-inset-bottom))}
-  .topbar{position:relative;top:auto;padding:11px 12px}
-  .tb-left{min-width:0;flex:1 1 100%}
-  .tb-actions{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tb-actions .btn{justify-content:center;min-width:0;padding:9px 7px}
-  .admin-intro{align-items:flex-start;flex-direction:column;gap:10px;margin:15px 2px}
-  .admin-tools{width:100%}.admin-search{width:100%;max-width:none}
-  .admin-nav{position:sticky;top:0;z-index:120;display:flex;flex-direction:row;overflow-x:auto;white-space:nowrap;margin:0 0 12px;padding:6px;scrollbar-width:thin}
-  .admin-nav a{flex:0 0 auto;min-height:40px;padding:8px 10px}
-  .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .stat-box{min-height:82px;padding:12px}
-  .grid{grid-template-columns:minmax(0,1fr);gap:10px}
-  .card{min-width:0}
-  .card-head,.card-body{padding-left:12px;padding-right:12px}
-  .eng-grid{grid-template-columns:minmax(0,1fr)!important}
-  .adm-bulk-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .adm-bulk-bar>*{min-width:0;justify-content:center}
-  .scroll{max-height:360px;padding:10px}
-  .row{align-items:flex-start}
-  .adm-acts{width:100%}
-  .adm-acts .adm-sm{flex:1 1 auto;justify-content:center}
-  #login-screen{padding:12px}
-  .login-card{padding:24px 18px}
-  .toast-wrap{left:10px;right:10px;top:10px}
-  .toast{min-width:0}
-}
-@media(max-width:380px){
-  .stat-strip{grid-template-columns:minmax(0,1fr)}
-  .tb-name{font-size:12px}
-  .admin-nav a{font-size:10px;padding:7px 8px}
-}
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
-}
-
-
-
-/* === SG-TOPUP ADMIN / CONTRAST-SAFE LIGHT UI === */
-:root{--bg:#f3f6fb;--card:#fff;--line:#dce4ef;--line2:#c7d2e2;--gold:#a66b00;--gold2:#facc15;--violet:#6d28d9;--pink:#be185d;--green:#15803d;--red:#dc2626;--text:#172033;--dim:#52627a;--muted:#718096}
-html,body{background:#f3f6fb!important;color:#172033!important}
-html,body{background-image:radial-gradient(ellipse at 8% 0%,rgba(250,204,21,.13),transparent 32%),radial-gradient(ellipse at 94% 8%,rgba(37,99,235,.09),transparent 30%),linear-gradient(145deg,#fff,#f3f6fb 60%,#edf3fb)!important}
-body::before{background-image:linear-gradient(#dce4ef 1px,transparent 1px),linear-gradient(90deg,#dce4ef 1px,transparent 1px)!important;opacity:.35}
-.topbar,.stat-box,.card,.login-card,.admin-nav{background:#fff!important;border:1px solid #dce4ef!important;box-shadow:0 9px 26px rgba(24,45,75,.07)!important;color:#172033!important;backdrop-filter:none!important}
-.tb-name,.intro-title,.card-title,.lg-title{color:#172033!important}.tb-sub,.intro-copy,.stat-box .lbl,.field label,.user-meta,.login-note,.lg-sub{color:#52627a!important}
-.intro-kicker{color:#a66b00!important}
-.lg-ic,.tb-ic{background:#eff4fb!important;border-color:#dce4ef!important;color:#315078!important;box-shadow:none!important}
-#login-screen{background:rgba(236,242,250,.96)!important}
-.login-card:before{background:linear-gradient(90deg,transparent,#facc15,#2563eb,#16a34a,transparent)!important}
-.lg-field input,.admin-search,.field input,.field textarea{background:#fff!important;color:#172033!important;border:1px solid #c7d2e2!important}
-.lg-field input::placeholder,.admin-search::placeholder,.field input::placeholder{color:#8795a8!important}
-.lg-field input:focus,.admin-search:focus,.field input:focus,.field textarea:focus{border-color:#2563eb!important;box-shadow:0 0 0 3px rgba(37,99,235,.12)!important}
-.lg-field i{color:#64748b!important}.password-toggle{color:#475569!important}
-button,input[type="button"],input[type="submit"],a.btn{background:#fff;color:#334155;border:1px solid #c7d2e2;box-shadow:0 3px 10px rgba(15,23,42,.05);text-decoration:none}
-button:hover:not(:disabled),a.btn:hover{border-color:#93c5fd;transform:translateY(-1px)}
-.lg-btn,.btn-gold,button.adm-chip-btn.active{background:linear-gradient(135deg,#facc15,#eab308)!important;color:#422006!important;border-color:#eab308!important;box-shadow:0 7px 16px rgba(202,138,4,.18)!important}
-.btn-emerald,button.adm-chip-btn.emerald{background:#16a34a!important;color:#fff!important;border-color:#15803d!important}
-.btn-danger,button.adm-chip-btn.danger{background:#fee2e2!important;color:#b91c1c!important;border-color:#fecaca!important}
-.btn-violet{background:#ede9fe!important;color:#6d28d9!important;border-color:#ddd6fe!important}
-.admin-nav a{color:#475569!important}.admin-nav a i{background:#eff6ff!important;color:#2563eb!important}
-.admin-nav a:hover,.admin-nav a.active{background:#dbeafe!important;color:#1d4ed8!important;box-shadow:inset 0 -3px #2563eb!important}
-.stat-box .val{background:linear-gradient(100deg,#172033,#2563eb 75%,#0891b2)!important;-webkit-background-clip:text!important;background-clip:text!important}
-.card-head{border-color:#e5ebf3!important}.card-ic{background:#eff6ff!important;color:#2563eb!important}
-.info{background:#eff6ff!important;border-color:#bfdbfe!important;color:#1e40af!important}.info i{color:#2563eb!important}
-.row{background:#f8fafd!important;border-color:#dce4ef!important;box-shadow:none!important;color:#172033!important}
-.row:hover{background:#eff6ff!important;border-color:#bfdbfe!important}
-.row-code,.user-name{color:#172033!important}.row-meta,.user-meta{color:#52627a!important}
-.copy{background:#dbeafe!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
-.adm-sm{background:#eff6ff!important;color:#1d4ed8!important;border-color:#bfdbfe!important}
-.adm-sm.gold{background:#fef3c7!important;color:#92400e!important;border-color:#fde68a!important}
-.adm-sm.danger{background:#fee2e2!important;color:#b91c1c!important;border-color:#fecaca!important}
-button.adm-chip-btn{background:#f8fafc!important;color:#334155!important;border-color:#dce4ef!important}
-button.adm-chip-btn.gold{background:#fef3c7!important;color:#92400e!important;border-color:#fde68a!important}
-button.adm-chip-btn.emerald{background:#dcfce7!important;color:#166534!important;border-color:#bbf7d0!important}
-button.adm-chip-btn.danger{background:#fee2e2!important;color:#b91c1c!important;border-color:#fecaca!important}
-.preset-chip{background:#f8fafc!important;color:#334155!important;border-color:#dce4ef!important}
-.scroll::-webkit-scrollbar-thumb{background:#cbd5e1!important}
-.msg.ok{background:#dcfce7!important;color:#166534!important}.msg.err{background:#fee2e2!important;color:#b91c1c!important}
-.empty{color:#64748b!important}
-@media(max-width:640px){.shell{padding:14px 12px 48px!important}.topbar{top:5px!important}.admin-nav{top:70px!important}.login-card{padding:25px 20px!important}}
-
-
-/* Keep payment form values stable while editing on mobile */
-#payments input{font-size:16px;min-height:46px;touch-action:manipulation}#pay-brand-key{font-family:Inter,sans-serif;letter-spacing:.2px}
-#pay-package-list .row{background:rgba(16,185,129,.07);border-color:rgba(16,185,129,.22)}
-
-/* === GLOBAL ADMIN SPACING & RESPONSIVE LAYOUT REPAIR === */
-#admin-content .shell{display:flex;flex-direction:column;gap:16px}
-#admin-content .shell>*{min-width:0}
-#admin-content .card,#admin-content .panel,#admin-content .section-card,#admin-content .adm-card{min-width:0}
-#admin-content .card>*+*,#admin-content .panel>*+*,#admin-content .section-card>*+*,#admin-content .adm-card>*+*{margin-top:12px}
-#admin-content .card .row+.row,#admin-content .panel .row+.row{margin-top:10px}
-#admin-content .grid,#admin-content [class*="grid"]{column-gap:14px;row-gap:14px}
-#payments{display:flex;flex-direction:column;gap:14px}
-#payments>*{min-width:0;margin-top:0!important}
-#payments .field{display:flex;flex-direction:column;gap:8px;margin:0!important}
-#payments .row{margin:0!important;padding:13px!important;gap:12px!important}
-#payments input,#payments textarea,#payments select{width:100%;max-width:100%;min-width:0}
-#pay-package-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px!important}
-#pay-package-list .row{min-width:0}
-.admin-nav{gap:8px!important}
-@media(max-width:640px){
- #admin-content .shell{gap:13px!important}
- #admin-content .card,#admin-content .panel,#admin-content .section-card,#admin-content .adm-card{padding:15px!important}
- #admin-content [class*="grid"]{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}
- #payments{gap:12px!important}
- #pay-package-list{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-}
-@media(max-width:360px){#pay-package-list{grid-template-columns:1fr!important}}
-
 </style>
 </head>
 <body>
@@ -325,8 +215,8 @@ button.adm-chip-btn.danger{background:#fee2e2!important;color:#b91c1c!important;
 <div id="login-screen">
     <div class="login-screen-inner"><div class="login-card">
         <div class="lg-head">
-            <div class="lg-ic"><img src="https://iili.io/oTgpGUu.jpg" alt="SG-TOPUP"></div>
-            <div><div class="lg-title">ADMIN / OWNER</div><div class="lg-sub">SG-TOPUP • Master Access</div></div>
+            <div class="lg-ic"><img src="/assets/logo.png" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
+            <div><div class="lg-title">ADMIN / OWNER</div><div class="lg-sub">𝗦𝗚 𝗧𝗢𝗣𝗨𝗣 • Master Access</div></div>
         </div>
         <form onsubmit="submitPw(event)">
             <div class="lg-field"><i class="fa-solid fa-lock"></i>
@@ -344,10 +234,10 @@ button.adm-chip-btn.danger{background:#fee2e2!important;color:#b91c1c!important;
 <div class="shell">
     <div class="topbar">
         <div class="tb-left">
-            <div class="tb-ic"><img src="https://iili.io/oTgpGUu.jpg" alt="SG-TOPUP"></div>
+            <div class="tb-ic"><img src="/assets/logo.png" alt="SG TOPUP SHOP GUILD GLORY PRO"></div>
             <div>
                 <div class="tb-name">ADMIN PANEL <span class="role-badge" id="adm-role-badge">ADMIN</span></div>
-                <div class="tb-sub">SG-TOPUP • Master Control</div>
+                <div class="tb-sub">𝗦𝗚 𝗧𝗢𝗣𝗨𝗣 • Master Control</div>
             </div>
         </div>
         <div class="tb-actions">
@@ -357,9 +247,9 @@ button.adm-chip-btn.danger{background:#fee2e2!important;color:#b91c1c!important;
         </div>
     </div>
 
-    <div class="admin-intro"><div><div class="intro-kicker">SG-TOPUP · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, proxies, engine tuning, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
+    <div class="admin-intro"><div><div class="intro-kicker">SG TOPUP SHOP GUILD GLORY PRO · ADMINISTRATION</div><div class="intro-title">Welcome to your control room</div><div class="intro-copy">Manage users, credits, proxies, notices, and launches from one place.</div></div><div class="admin-tools"><input id="admin-search" class="admin-search" type="search" placeholder="Search users, coupons, history…" aria-label="Search admin records"><button class="btn btn-gold" id="refresh-admin" type="button" onclick="manualRefreshAdmin()"><i class="fa-solid fa-rotate"></i> Refresh data</button></div></div>
 
-    <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a id="nav-owner-link" href="#owner-signup-card" style="display:none"><i class="fa-solid fa-crown"></i>Owner Limits</a><a href="#squads"><i class="fa-solid fa-server"></i>Live Squads</a><a href="#proxies"><i class="fa-solid fa-network-wired"></i>Proxies</a><a href="#logs"><i class="fa-solid fa-terminal"></i>Live Logs</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#engine"><i class="fa-solid fa-sliders"></i>Engine</a><a href="#payments"><i class="fa-solid fa-wallet"></i>Payments</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
+    <nav class="admin-nav" aria-label="Admin sections"><a class="active" href="#overview"><i class="fa-solid fa-chart-pie"></i>Overview</a><a id="nav-owner-link" href="#owner-signup-card" style="display:none"><i class="fa-solid fa-crown"></i>Owner Limits</a><a href="#squads"><i class="fa-solid fa-server"></i>Live Squads</a><a href="#proxies"><i class="fa-solid fa-network-wired"></i>Proxies &amp; 429</a><a href="#logs"><i class="fa-solid fa-terminal"></i>Live Logs</a><a href="#tools"><i class="fa-solid fa-wand-magic-sparkles"></i>Quick tools</a><a href="#engine"><i class="fa-solid fa-sliders"></i>Engine</a><a href="#coupons"><i class="fa-solid fa-ticket"></i>Coupons</a><a href="#users"><i class="fa-solid fa-users"></i>Users</a><a href="#history"><i class="fa-solid fa-clock-rotate-left"></i>History</a></nav>
 
     <div class="adm-bulk-bar">
         <button class="adm-chip-btn gold" type="button" onclick="bulkAction('sync_guilds')"><i class="fa-solid fa-arrows-rotate"></i>Sync All Guilds</button>
@@ -375,7 +265,7 @@ button.adm-chip-btn.danger{background:#fee2e2!important;color:#b91c1c!important;
         <div class="stat-box"><div class="lbl">Bots Online</div><div class="val" id="st-bots">0</div></div>
         <div class="stat-box"><div class="lbl">Live Matches</div><div class="val" id="st-matches">0</div></div>
         <div class="stat-box"><div class="lbl">Live Glory</div><div class="val" id="st-glory">0</div></div>
-        <div class="stat-box"><div class="lbl">Coupons</div><div class="val" id="st-coupons">0</div></div>
+        <div class="stat-box"><div class="lbl">Proxies / 429</div><div class="val" id="st-proxies">0</div></div>
     </div>
 
     <!-- OWNER ONLY SECTION -->
@@ -416,49 +306,30 @@ button.adm-chip-btn.danger{background:#fee2e2!important;color:#b91c1c!important;
         <div class="scroll" id="squads-box" style="max-height:300px"><div class="empty"><i class="fa-solid fa-server"></i>Loading squads...</div></div>
     </div>
 
-    <div class="card section-card" id="proxies">
-        <div class="card-head" style="justify-content:space-between;flex-wrap:wrap;gap:8px">
-            <div style="display:flex;align-items:center;gap:10px"><div class="card-ic"><i class="fa-solid fa-network-wired"></i></div><div class="card-title">Guest Generator Proxies (429 Bypass)</div></div>
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-                <span id="prx-cd-status" style="font:700 10.5px JetBrains Mono,monospace;color:#6ee7b7">Direct-IP Ready</span>
-                <span id="prx-count" style="font:800 10.5px JetBrains Mono,monospace;padding:3px 9px;border-radius:999px;background:rgba(226,192,109,.12);border:1px solid rgba(226,192,109,.3);color:#ecd084">0 proxies</span>
-            </div>
-        </div>
-        <div class="card-body">
-            <div class="info">
-                <i class="fa-solid fa-shield-halved"></i>
-                <div>Paste 1 proxy per line to bypass Garena <b>429 Rate Limits</b> &amp; speed up 4-bot generation. Supported: <code>ip:port</code>, <code>ip:port:user:pass</code>, or <code>http://user:pass@ip:port</code>.</div>
-            </div>
-            <div class="field">
-                <label>Rotating HTTP/HTTPS Proxies (1 per line)</label>
-                <textarea id="prx-list" style="font-family:'JetBrains Mono',monospace;font-size:12px;min-height:110px" placeholder="http://user:pass@1.2.3.4:8080&#10;5.6.7.8:3128&#10;9.10.11.12:8000:myuser:mypass"></textarea>
-            </div>
-            <div class="adm-acts" style="justify-content:space-between">
-                <button class="btn btn-gold" type="button" onclick="saveProxies()"><i class="fa-solid fa-floppy-disk"></i> Save Proxies</button>
-                <button class="btn btn-danger" type="button" onclick="clearProxies()"><i class="fa-solid fa-trash"></i> Clear All</button>
-            </div>
-            <div id="prx-msg" class="msg"></div>
-        </div>
-    </div>
-
     <div class="grid" id="tools">
-        <div class="card" id="payments">
-            <div class="card-head"><div class="card-ic"><i class="fa-solid fa-wallet"></i></div><div class="card-title">Payment Gateway & Credit Pricing</div></div>
+        <div class="card" id="proxies">
+            <div class="card-head">
+                <div class="card-ic"><i class="fa-solid fa-network-wired"></i></div>
+                <div class="card-title">Proxy &amp; Rate-Limit (429) Manager</div>
+                <span class="warn-pill" id="proxy-status-pill">0 PROXIES</span>
+            </div>
             <div class="card-body">
-                <div class="info"><i class="fa-solid fa-shield-halved"></i><div>Payment Gateway Key is stored server-side and never shown to users. Leave the key blank to keep the saved key.</div></div>
-                <div class="field"><label>Brand API Key</label><input id="pay-brand-key" type="text" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" data-1p-ignore="true" placeholder="Enter / replace Brand API Key"></div>
-                <div class="eng-grid">
-                    <div class="field"><label>bKash Payment Number</label><input id="pay-bkash" type="text" placeholder="01XXXXXXXXX"></div>
-                    <div class="field"><label>Nagad Payment Number</label><input id="pay-nagad" type="text" placeholder="01XXXXXXXXX"></div>
-                    <div class="field"><label>Price per 1 Credit (BDT)</label><input id="pay-unit-price" type="number" min="1" value="10"></div>
-                    <div class="field"><label>Gateway Status (1=On, 0=Off)</label><input id="pay-enabled" type="number" min="0" max="1" value="1"></div>
+                <div class="info">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <div>Garena limits direct server IP to ~3 guest registrations before HTTP <b>429</b>. Add HTTP/HTTPS proxies (one per line: <code>ip:port</code>, <code>ip:port:user:pass</code>, or <code>http://user:pass@ip:port</code>) for 4-bot squads.</div>
                 </div>
-                <div class="field"><label>Credit Packages</label><div class="eng-grid" style="grid-template-columns:1fr 1fr;align-items:end"><div class="field" style="margin:0"><label>Amount (৳)</label><input id="pay-package-amount" type="number" min="1" inputmode="numeric" placeholder="100"></div><div class="field" style="margin:0"><label>Credits</label><input id="pay-package-credits" type="number" min="1" inputmode="numeric" placeholder="12"></div></div><button class="btn btn-violet" type="button" style="width:100%;justify-content:center;margin-top:9px" onclick="addPaymentPackage()"><i class="fa-solid fa-plus"></i> Add Package</button><div id="pay-package-list" style="display:grid;gap:8px;margin-top:12px"><div class="empty">No custom packages added</div></div></div>
-                <div class="info"><i class="fa-solid fa-circle-info"></i><div>Enter an amount and the credits users receive, then press Add Package. Users can also pay according to the price per credit.</div></div>
-                <button class="btn btn-emerald" type="button" style="width:100%;justify-content:center" onclick="savePaymentSettings()"><i class="fa-solid fa-floppy-disk"></i> Save Payment Settings</button>
-                <div id="pay-settings-msg" class="msg"></div>
+                <div class="field">
+                    <label>Proxy List (<span id="proxy-count-lbl">0</span> active · <span id="proxy-cd-lbl">Direct IP Ready</span>)</label>
+                    <textarea id="proxy-list-input" class="mono" placeholder="http://user:pass@1.2.3.4:8080&#10;1.2.3.4:8080:user:pass&#10;5.6.7.8:3128"></textarea>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr auto;gap:8px">
+                    <button class="btn btn-emerald" type="button" style="justify-content:center" onclick="saveProxies()"><i class="fa-solid fa-floppy-disk"></i> Save Proxies</button>
+                    <button class="btn btn-danger" type="button" onclick="clearProxies()"><i class="fa-solid fa-trash"></i> Clear</button>
+                </div>
+                <div id="proxy-msg" class="msg"></div>
             </div>
         </div>
+
         <div class="card" id="notices">
             <div class="card-head"><div class="card-ic"><i class="fa-solid fa-bullhorn"></i></div><div class="card-title">Create Notice (Site-wide)</div></div>
             <div class="card-body">
@@ -497,14 +368,14 @@ button.adm-chip-btn.danger{background:#fee2e2!important;color:#b91c1c!important;
         <div class="card" id="engine">
             <div class="card-head"><div class="card-ic"><i class="fa-solid fa-sliders"></i></div><div class="card-title">Engine Live Tuning</div></div>
             <div class="card-body">
-                <div class="info"><i class="fa-solid fa-bolt"></i><div>Saved to <code>settings.json</code> and persisted across restarts. Keep Max Parallel at <b>0</b> (unlimited) and Idle at <b>15s</b> for maximum glory speed.</div></div>
+                <div class="info"><i class="fa-solid fa-bolt"></i><div>Adjust parallel limits &amp; timeouts live without restarting the server. Set <b>0</b> for unlimited parallel matches.</div></div>
                 <div class="eng-grid">
                     <div class="field"><label>Max Parallel Matches (0=Unlimited)</label><input id="eng-conc" type="number" min="0" max="100" value="0"></div>
-                    <div class="field"><label>Match Idle Timeout (sec)</label><input id="eng-idle" type="number" min="8" max="300" value="15"></div>
-                    <div class="field"><label>Search Timeout (sec)</label><input id="eng-search" type="number" min="15" max="180" value="28"></div>
+                    <div class="field"><label>Match Idle Timeout (sec)</label><input id="eng-idle" type="number" min="8" max="300" value="22"></div>
+                    <div class="field"><label>Search Timeout (sec)</label><input id="eng-search" type="number" min="15" max="180" value="45"></div>
                     <div class="field"><label>Token Cache TTL (sec)</label><input id="eng-ttl" type="number" min="300" max="43200" value="21600"></div>
                 </div>
-                <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="saveEngineSettings()"><i class="fa-solid fa-check"></i> Apply &amp; Save Live</button>
+                <button class="btn btn-gold" style="width:100%;justify-content:center" onclick="saveEngineSettings()"><i class="fa-solid fa-check"></i> Apply Settings Live</button>
                 <div id="eng-msg" class="msg"></div>
             </div>
         </div>
@@ -656,47 +527,54 @@ async function saveOwnerSignupCredits(){
     }catch(e){ toast("Network error", "error"); }
 }
 
+function _applyProxyStatusUI(count, st){
+    const cnt = Number(count || 0);
+    const cd = Number((st && st.remaining) || 0);
+    const pill = document.getElementById("proxy-status-pill");
+    const cntLbl = document.getElementById("proxy-count-lbl");
+    const cdLbl = document.getElementById("proxy-cd-lbl");
+    const statBox = document.getElementById("st-proxies");
+    if(cntLbl) cntLbl.innerText = cnt;
+    if(cdLbl) cdLbl.innerText = cnt > 0 ? "Proxy Rotation Active" : (cd > 0 ? `429 Cooldown (${cd}s)` : "Direct IP Ready");
+    if(pill){
+        pill.innerText = cnt > 0 ? `${cnt} PROXIES` : (cd > 0 ? `429: ${cd}s` : "DIRECT IP");
+        pill.className = cnt > 0 ? "owner-pill" : "warn-pill";
+    }
+    if(statBox){
+        statBox.innerText = cnt > 0 ? `${cnt}P` : (cd > 0 ? `${cd}s` : "0P");
+    }
+}
+
 async function loadProxies(){
     try{
         const r = await fetch("/api/admin/proxies");
         const d = await r.json();
         if(!d.ok) return;
-        const cntEl = document.getElementById("prx-count");
-        const boxEl = document.getElementById("prx-list");
-        const cdEl = document.getElementById("prx-cd-status");
-        if(cntEl) cntEl.innerText = `${d.count || 0} prox${Number(d.count||0)===1?"y":"ies"}`;
-        if(boxEl && document.activeElement !== boxEl) boxEl.value = d.proxies || "";
-        if(cdEl && d.status){
-            if(Number(d.count||0) > 0){
-                cdEl.style.color = "#6ee7b7";
-                cdEl.innerText = `Proxy Rotation Active (${d.count})`;
-            } else if(d.status.cooling_down){
-                cdEl.style.color = "#fca5a5";
-                cdEl.innerText = `Direct-IP 429 Cooldown (${d.status.remaining}s)`;
-            } else {
-                cdEl.style.color = "#ecd084";
-                cdEl.innerText = "Direct-IP Sequential";
-            }
+        const ta = document.getElementById("proxy-list-input");
+        if(ta && document.activeElement !== ta){
+            ta.value = d.proxies || "";
         }
+        _applyProxyStatusUI(d.count, d.status);
     }catch(e){}
 }
 
 async function saveProxies(){
-    const box = document.getElementById("prx-list");
-    const msg = document.getElementById("prx-msg");
+    const ta = document.getElementById("proxy-list-input");
+    const msg = document.getElementById("proxy-msg");
     msg.className = "msg";
     try{
         const r = await fetch("/api/admin/proxies", {
             method:"POST",
             headers:{"Content-Type":"application/json"},
-            body: JSON.stringify({proxies: box ? box.value : ""})
+            body: JSON.stringify({proxies: ta ? ta.value : ""})
         });
         const d = await r.json();
         if(d.ok){
+            if(ta) ta.value = d.proxies || "";
+            _applyProxyStatusUI(d.count, d.status);
             msg.className = "msg ok";
-            msg.innerText = `✅ Saved ${d.count} valid proxy(s)!`;
+            msg.innerText = d.count > 0 ? `✅ Saved ${d.count} active proxy/proxies!` : "✅ Proxy list cleared (using Direct IP).";
             toast(`Saved ${d.count} proxies`, "success");
-            loadProxies();
         } else {
             msg.className = "msg err";
             msg.innerText = "❌ " + (d.error || "Failed");
@@ -705,9 +583,9 @@ async function saveProxies(){
 }
 
 async function clearProxies(){
-    if(!(await adminConfirm("Clear Proxies", "Remove all configured proxies and fall back to Direct-IP?"))) return;
-    const box = document.getElementById("prx-list");
-    if(box) box.value = "";
+    if(!(await adminConfirm("Clear Proxies", "Remove all configured proxies and fall back to Direct IP?"))) return;
+    const ta = document.getElementById("proxy-list-input");
+    if(ta) ta.value = "";
     await saveProxies();
 }
 
@@ -744,7 +622,7 @@ function showAdminContent(){
 }
 
 async function refreshAll(){
-    loadStats(); loadSquads(); loadProxies(); loadLogs(); loadEngineSettings(); loadCoupons(); loadUsers(); loadNotices(); loadHistory(); loadPaymentSettings();
+    loadStats(); loadSquads(); loadProxies(); loadLogs(); loadEngineSettings(); loadCoupons(); loadUsers(); loadNotices(); loadHistory();
     if(_isOwner) loadOwnerSignupCredits();
 }
 
@@ -770,7 +648,9 @@ async function loadStats(){
         document.getElementById("st-bots").innerText = `${d.online_bots||0}/${d.total_bots||0}`;
         document.getElementById("st-matches").innerText = d.active_matches || 0;
         document.getElementById("st-glory").innerText = Number(d.total_glory||0).toLocaleString();
-        document.getElementById("st-coupons").innerText = d.total_coupons;
+        if(d.generator_status){
+            _applyProxyStatusUI(d.generator_status.proxies, d.generator_status);
+        }
         if(d.is_owner && d.signup_credits !== undefined){
             const curEl = document.getElementById("owner-cur-signup");
             const inpEl = document.getElementById("owner-signup-val");
@@ -808,7 +688,7 @@ async function loadLogs(){
         if(!box) return;
         let items = d.ok ? (d.logs || []) : [];
         if(_logFilter === "match") items = items.filter(x => /match|team|squad|glory/i.test(String(x.message||"")));
-        if(_logFilter === "error") items = items.filter(x => ["error","warning"].includes(String(x.level||"").toLowerCase()) || /err|fail|timeout|disconnect/i.test(String(x.message||"")));
+        if(_logFilter === "error") items = items.filter(x => ["error","warning"].includes(String(x.level||"").toLowerCase()) || /err|fail|timeout|disconnect|429/i.test(String(x.message||"")));
         items = items.slice(-60).reverse();
         if(!items.length){ box.innerHTML = '<div class="empty"><i class="fa-solid fa-terminal"></i>No matching logs</div>'; return; }
         box.innerHTML = items.map(x => {
@@ -878,67 +758,17 @@ async function loadEngineSettings(){
 async function saveEngineSettings(){
     const payload = {
         max_concurrent_matches: parseInt(document.getElementById("eng-conc").value || "0", 10),
-        match_idle_timeout: parseFloat(document.getElementById("eng-idle").value || "15"),
-        match_search_timeout: parseFloat(document.getElementById("eng-search").value || "28"),
+        match_idle_timeout: parseFloat(document.getElementById("eng-idle").value || "22"),
+        match_search_timeout: parseFloat(document.getElementById("eng-search").value || "45"),
         token_cache_ttl: parseInt(document.getElementById("eng-ttl").value || "21600", 10),
     };
     const msg = document.getElementById("eng-msg");
     try{
         const r = await fetch("/api/admin/settings", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(payload)});
         const d = await r.json();
-        if(d.ok){ msg.className="msg ok"; msg.innerText="Settings saved & applied live!"; toast("Engine settings saved", "success"); }
+        if(d.ok){ msg.className="msg ok"; msg.innerText="Settings applied live!"; toast("Engine settings updated", "success"); }
         else { msg.className="msg err"; msg.innerText=d.error||"Failed"; }
     }catch(e){ toast("Network error", "error"); }
-}
-
-let paymentSettingsDirty=false;
-let paymentPackagesDraft=[];
-function renderPaymentPackages(){
-    const box=document.getElementById("pay-package-list"); if(!box)return;
-    if(!paymentPackagesDraft.length){box.innerHTML='<div class="empty" style="padding:14px">No custom packages added yet</div>';return;}
-    box.innerHTML=paymentPackagesDraft.map((p,i)=>'<div class="row" style="margin:0;padding:10px 12px"><div><div class="user-name">৳'+Number(p.amount)+' <span style="color:#6ee7b7">→ '+Number(p.credits)+' Credits</span></div><div class="user-meta">Customer pays ৳'+Number(p.amount)+' and receives '+Number(p.credits)+' credits</div></div><button class="adm-sm danger" type="button" onclick="removePaymentPackage('+i+')"><i class="fa-solid fa-trash"></i> Remove</button></div>').join("");
-}
-function addPaymentPackage(){
-    const amount=Number(document.getElementById("pay-package-amount").value),credits=Number(document.getElementById("pay-package-credits").value);
-    const msg=document.getElementById("pay-settings-msg");
-    if(!Number.isInteger(amount)||amount<1||!Number.isInteger(credits)||credits<1){msg.className="msg err";msg.innerText="Enter a valid amount and credit quantity.";return;}
-    if(paymentPackagesDraft.some(p=>Number(p.amount)===amount)){msg.className="msg err";msg.innerText="This amount already has a package. Remove it first to replace.";return;}
-    paymentPackagesDraft.push({amount:amount,credits:credits});paymentPackagesDraft.sort((x,y)=>x.amount-y.amount);paymentSettingsDirty=true;
-    document.getElementById("pay-package-amount").value="";document.getElementById("pay-package-credits").value="";
-    renderPaymentPackages();msg.className="msg ok";msg.innerText="Package added. Press Save Payment Settings to publish it.";
-}
-function removePaymentPackage(index){paymentPackagesDraft.splice(index,1);paymentSettingsDirty=true;renderPaymentPackages();}
-async function loadPaymentSettings(){
-    if(paymentSettingsDirty)return;
-    try{
-        const r=await fetch("/api/admin/settings"); const d=await r.json(); if(!d.ok)return;
-        const set=(id,v)=>{const e=document.getElementById(id);if(e)e.value=v;};
-        set("pay-bkash",d.bkash_number||""); set("pay-nagad",d.nagad_number||"");
-        set("pay-unit-price",d.credit_price||10); set("pay-enabled",d.payment_enabled?1:0);
-        paymentPackagesDraft=Array.isArray(d.payment_packages)?d.payment_packages.map(x=>({amount:Number(x.amount),credits:Number(x.credits)})):[];
-        renderPaymentPackages();
-        const key=document.getElementById("pay-brand-key");
-        if(key)key.placeholder=d.has_brand_api_key?"Gateway key saved (enter new key to replace)":"Brand Gateway key not configured";
-    }catch(e){}
-}
-["pay-brand-key","pay-bkash","pay-nagad","pay-unit-price","pay-enabled","pay-package-amount","pay-package-credits"].forEach(id=>{const el=document.getElementById(id);if(el){el.addEventListener("focus",()=>{paymentSettingsDirty=true;});el.addEventListener("input",()=>{paymentSettingsDirty=true;});}});
-async function savePaymentSettings(){
-    const msg=document.getElementById("pay-settings-msg"); msg.className="msg";
-    const packages=paymentPackagesDraft.map(p=>({amount:Number(p.amount),credits:Number(p.credits)}));
-    const payload={
-        brand_api_key:document.getElementById("pay-brand-key").value.trim(),
-        bkash_number:document.getElementById("pay-bkash").value.trim(),
-        nagad_number:document.getElementById("pay-nagad").value.trim(),
-        credit_price:Number(document.getElementById("pay-unit-price").value||0),
-        payment_enabled:document.getElementById("pay-enabled").value==="1",
-        payment_packages:packages
-    };
-    try{
-        const r=await fetch("/api/admin/settings",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-        const d=await r.json();
-        if(d.ok){msg.className="msg ok";msg.innerText="Payment settings saved.";document.getElementById("pay-brand-key").value="";paymentSettingsDirty=false;await loadPaymentSettings();toast("Payment settings saved","success");}
-        else{msg.className="msg err";msg.innerText=d.error||"Save failed";}
-    }catch(e){msg.className="msg err";msg.innerText="Network error";}
 }
 
 async function createNotice(){
