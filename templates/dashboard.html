@@ -456,12 +456,13 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
   .nav{padding:7px 8px calc(8px + env(safe-area-inset-bottom));min-height:64px}
 }
 
-/* SG TOPUP support links */
-.sg-support{position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:9px 10px;border:1px solid rgba(226,192,109,.28);border-radius:15px;background:rgba(12,14,12,.94);backdrop-filter:blur(16px);box-shadow:0 10px 35px rgba(0,0,0,.45)}
-.sg-support a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border-radius:10px;text-decoration:none;font-size:11px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,.14);background:#171a16;white-space:nowrap}
-.sg-support a.sg-wa{background:#128c54;border-color:#21a568}.sg-support a.sg-tg{background:#1677a8;border-color:#2395ca}.sg-support a.sg-old{background:#26251f}
-.sg-support .sg-number{font:700 10px JetBrains Mono,monospace;color:#d8cfbc;white-space:nowrap}
-@media(max-width:390px){.sg-support{gap:5px;padding:7px}.sg-support a{font-size:10px;padding:7px 9px}.sg-support .sg-number{display:none}}
+/* Support links live inside the profile menu, not over the bottom navigation. */
+.avatar-menu{max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+.avatar-menu .menu-divider{height:1px;background:rgba(255,255,255,.1);margin:5px 8px}
+.avatar-menu a{width:100%;padding:10px 14px;border:0;background:transparent;color:#eee;font-size:12px;font-weight:700;text-align:left;text-decoration:none;cursor:pointer;border-radius:8px;display:flex;align-items:center;gap:8px}
+.avatar-menu a:hover{background:#1f1f1f;color:var(--gold)}
+.avatar-menu a.menu-whatsapp i{color:#25d366}
+.avatar-menu a.menu-telegram i{color:#29a9eb}
 </style>
 </head>
 <body>
@@ -482,6 +483,10 @@ img[src*="logo.png"], img[src*="guild-emblem"]{display:block!important;width:100
     <div style="padding:8px 14px;font-size:10px;color:#9ca396;text-transform:uppercase;letter-spacing:1px;font-weight:800" id="avatar-uname">@user</div>
     <button id="menu-admin-btn" style="display:none" onclick="location.href='/admin-panel'"><i class="fa-solid fa-shield-halved"></i>Admin Panel</button>
     <button onclick="switchTab('account', document.querySelector('[data-tab=&quot;account&quot;]')); closeAvatarMenu();"><i class="fa-solid fa-gear"></i>Account Settings</button>
+    <div class="menu-divider"></div>
+    <a class="menu-whatsapp" href="https://wa.me/8801785278976" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>WhatsApp Support</a>
+    <a class="menu-telegram" href="https://t.me/SGTOPUPSHOPOFFER" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i>Telegram Offer</a>
+    <a href="tel:+8801785278976"><i class="fa-solid fa-phone"></i>Call: 01785278976</a>
     <button class="danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
 </div>
 
@@ -1866,10 +1871,5 @@ document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState 
 loadMe().then(()=>{ loadBots(); checkNotices(); });
 </script>
 
-<div class="sg-support" aria-label="SG TOPUP support">
-  <a class="sg-wa" href="https://wa.me/8801785278976" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Support</a>
-  <a class="sg-tg" href="https://t.me/SGTOPUPSHOPOFFER" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> Telegram Offer</a>
-  <span class="sg-number">01785278976</span>
-</div>
 </body>
 </html>
